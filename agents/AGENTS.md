@@ -32,7 +32,9 @@ SOUL을 참고하는 것은 게시 승인이 아니다. 게시 여부는 아래 
 - 커밋 전에 반드시 `comment-cleaner` 스킬을 한 번 실행해 주석을 정리한다 (Claude Code 는 `/comment-cleaner`, Codex 는 `$comment-cleaner`).
 - Codex가 커밋을 만들 때 커밋 메시지 끝에 `Co-Authored-By: Codex <codex@openai.com>` trailer를 추가한다.
 
-## rex에서 실행 중인 에이전트가 브라우저 사용을 요청받았을 때
+## Rex에서 실행 중인 에이전트가 브라우저 사용을 요청받았을 때
 
 - 웹페이지 내용을 가져오는 데 웹 fetch로 충분하면 fetch를 사용한다.
-- Rex 탭 안에 페이지를 띄우거나 열린 브라우저를 조작할 때는 `rexweb skill`을 실행해 공식 가이드를 따른다.
+- Rex 안에서 페이지를 보여주거나 조작할 때는 `terminal-browser` 스킬을 읽는다. 대상은 에이전트 자신의 탭(`$REX_BLOCK`이 있는 Rex window)뿐이다. 사용자가 보고 있는 화면이나 다른 탭의 브라우저는 확인하지도, 조작하지도 않는다.
+- 브라우저를 새로 열 때는 `rex do -b "$REX_BLOCK" terminal_browser_open "url=$url"`로 같은 탭 안에 새 block을 만든다. 첫 브라우저는 에이전트 왼쪽에 열리고, 다시 열면 왼쪽 브라우저 영역 안에서 아래·오른쪽 순으로 번갈아 분할된다.
+- 이미 브라우저가 열려 있고 한 화면만 필요하면 `terminal-browser ls --json`으로 이 탭의 브라우저를 찾아, 그 key를 `terminal-browser new-tab --browser <key> <url>` 또는 `terminal-browser action --browser <key> ...`에 넘긴다.
