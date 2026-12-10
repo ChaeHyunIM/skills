@@ -178,7 +178,7 @@ Do not use an API newer than the project's version.
 
 ## Out of Scope
 
-Data fetching and caching follow the guidelines of the framework or query library the project uses. With TanStack Query, read the `tanstack-query-best-practices` skill.
+Data fetching and caching follow the guidelines of the framework or query library the project uses. With TanStack libraries, follow [tanstack.md](../tanstack/tanstack.md).
 
 ## References
 

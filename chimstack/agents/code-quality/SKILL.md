@@ -27,10 +27,14 @@ description: React·TanStack Query·PostgreSQL·Turborepo·웹 UI 코드를 작�
 | 스택 | 다루는 코드 | 기준 |
 |---|---|---|
 | React (`react` 의존성) | 컴포넌트·훅 | [React 기준](references/react/react.md) |
-| TanStack Query (`@tanstack/react-query` 의존성) | 조회·캐시·mutation·낙관적 갱신 | `tanstack-query-best-practices` |
+| React + TypeScript | 컴포넌트 props 타입 | `narrow-react-prop-types` |
+| TanStack Query (`@tanstack/react-query` 의존성) | 조회·캐시·mutation·낙관적 갱신 | [TanStack 기준](references/tanstack/tanstack.md) |
+| TanStack Router·Start 등 그 밖의 `@tanstack/*` | 해당 라이브러리를 쓰는 코드 | [TanStack 기준](references/tanstack/tanstack.md) |
 | 브라우저에서 도는 웹 UI | HTML·CSS·브라우저 API | `modern-web-guidance` |
 | 브라우저에서 도는 웹 UI | 폼·키보드 조작·접근성·인터랙션 | `web-design-guidelines` |
 | 브라우저에서 도는 React 웹 UI | 렌더링·번들·데이터 로딩 성능 | `vercel-react-best-practices` |
+
+`narrow-react-prop-types`는 다루는 컴포넌트의 props 타입에 판단 기준만 적용한다. 그 스킬의 CI 설정과 응답 양식은 따르지 않는다.
 
 `vercel-react-best-practices`는 성능 규칙이다. 메모이제이션이나 버전별 API에서 React 기준과 다르게 말하면 React 기준을 따른다. Next.js 전용 규칙은 Next.js 프로젝트에만 적용한다.
 
