@@ -16,7 +16,7 @@
 
 ## pstack 검증 스킬
 
-`create-verification-skill` · `maintain-verification-skill`은 cursor/plugins에서 원본 그대로 받은 스킬이라 `.cursor/skills/`라고 적혀 있다. 이 두 스킬의 `.cursor/skills/`는 모두 `.agents/skills/`로 바꿔 읽는다. 프로젝트 검증 스킬은 `.agents/skills/verify-<app>/`에 둔다. 설치된 파일은 고치지 않는다. 다음 `npx skills update`에서 덮어써진다.
+`create-verification-skill` · `maintain-verification-skill`에 적힌 `.cursor/skills/`는 `.agents/skills/`로 바꿔 읽는다.
 
 ## 티켓 발행
 
