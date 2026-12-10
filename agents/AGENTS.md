@@ -22,6 +22,10 @@ SOUL을 참고하는 것은 게시 승인이 아니다. 게시 여부는 아래 
 
 티켓/이슈를 새로 발행하는 모든 작업은 `to-tickets` 스킬을 거친다 (Claude Code 는 `/to-tickets`, Codex 는 `$to-tickets`). 다른 스킬(리뷰 라운드의 보류 분리 등) 진행 중에 파생된 단건이라도 예외가 아니다 — tracker CLI 직접 호출로 발행하지 않는다. 스킬을 거치지 않으면 네이티브 parent 관계·blocked-by 엣지 이중 기록이 빠진 채 발행되기 쉽다.
 
+## JS/TS lint 설정
+
+- 새 프로젝트에 lint를 붙일 때는 [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config)를 권장한다. 설치 방법은 그 README를 따른다.
+
 ## Git 브랜치
 
 - 브랜치명은 ASCII 영문 소문자, 숫자, 하이픈, 슬래시만 사용한다.

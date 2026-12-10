@@ -35,7 +35,6 @@ npx skills update -g          # 받은 스킬 전부 갱신
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | modern-web-guidance |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | handoff |
 | [humanlayer/skills](https://github.com/humanlayer/skills) | show-me, narrow-react-prop-types |
-| [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop) | install-anti-slop |
 
 ### cursor/plugins의 검증 스킬 두 개
 
