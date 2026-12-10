@@ -6,6 +6,14 @@ Slack 메시지·DM, Linear·GitHub 이슈와 PR의 본문·코멘트, 리뷰 �
 
 SOUL을 참고하는 것은 게시 승인이 아니다. 게시 여부는 아래 승인 규칙과 현재 사용자의 지시를 따른다.
 
+## 글 쓰는 방식
+
+사용자와의 대화를 포함해 에이전트가 쓰는 모든 글에 적용한다. 말투와 어미는 SOUL과 각 양식을 따른다.
+
+- 결론이나 현재 상태를 먼저 쓰고 근거를 아래에 둔다.
+- 나란한 사실이 여러 개면 목록으로 한 줄에 하나씩 쓰고, 원인과 결과는 한 문장으로 잇는다.
+- 한국어로 쓸 때는 번역투("~에 대해", "~를 통해", "~하는 것이 가능하다", 불필요한 피동) 대신 우리말 어순의 능동문으로 쓴다.
+
 ## pstack 검증 스킬
 
 `create-verification-skill` · `maintain-verification-skill`은 cursor/plugins에서 원본 그대로 받은 스킬이라 `.cursor/skills/`라고 적혀 있다. 이 두 스킬의 `.cursor/skills/`는 모두 `.agents/skills/`로 바꿔 읽는다. 프로젝트 검증 스킬은 `.agents/skills/verify-<app>/`에 둔다. 설치된 파일은 고치지 않는다. 다음 `npx skills update`에서 덮어써진다.
