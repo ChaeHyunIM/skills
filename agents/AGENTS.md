@@ -24,7 +24,7 @@
 
 ## Git 커밋
 
-- 커밋 전에 반드시 `comment-cleaner` 스킬을 한 번 실행해 주석을 정리한다 (Claude Code 는 `/comment-cleaner`, Codex 는 `$comment-cleaner`).
+- 코드에 주석을 절대 작성하지 않는다. 의도는 이름과 구조로 드러낸다.
 - Codex가 커밋을 만들 때 커밋 메시지 끝에 `Co-Authored-By: Codex <codex@openai.com>` trailer를 추가한다.
 
 ## Rex에서 실행 중인 에이전트가 브라우저 사용을 요청받았을 때
