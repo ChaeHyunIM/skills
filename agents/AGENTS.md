@@ -22,11 +22,6 @@
 
 - 새 프로젝트에 lint를 붙일 때는 [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config)를 권장한다. 설치 방법은 그 README를 따른다.
 
-## Git 브랜치
-
-- 브랜치명은 ASCII 영문 소문자, 숫자, 하이픈, 슬래시만 사용한다.
-- 이슈나 작업 제목이 한국어여도 브랜치명은 의미가 드러나는 영문 slug로 만든다.
-
 ## Git 커밋
 
 - 커밋 전에 반드시 `comment-cleaner` 스킬을 한 번 실행해 주석을 정리한다 (Claude Code 는 `/comment-cleaner`, Codex 는 `$comment-cleaner`).
