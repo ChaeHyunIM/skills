@@ -1,0 +1,6 @@
+interface:
+  display_name: "Teardown"
+  short_description: "끝난 작업이 남긴 worktree·브랜치·슬롯·서버를 확인하고 정리합니다."
+  default_prompt: "$teardown으로 이번 작업이 남긴 worktree와 브랜치, 슬롯을 정리해 줘."
+policy:
+  allow_implicit_invocation: true
