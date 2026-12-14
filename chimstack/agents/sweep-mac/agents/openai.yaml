@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sweep Mac"
+  short_description: "Mac 디스크에서 지워도 되는 것을 찾아 승인받고 지웁니다."
+  default_prompt: "$sweep-mac으로 이 Mac에서 정리할 만한 것을 찾아 줘."
+policy:
+  allow_implicit_invocation: true
