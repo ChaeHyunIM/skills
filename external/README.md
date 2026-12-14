@@ -30,7 +30,7 @@ npx skills update -g          # 받은 스킬 전부 갱신
 | [emilkowalski/skill](https://github.com/emilkowalski/skill) | 전부 (`--skill '*'`) |
 | [planetscale/database-skills](https://github.com/planetscale/database-skills) | postgres |
 | [mobbin/skills](https://github.com/mobbin/skills) | 전부. 공식 README대로 `npx skills add mobbin/skills -g -y`. MCP는 Claude가 claude.ai 커넥터, Codex가 `codex mcp add`로 붙인다 |
-| [cursor/plugins](https://github.com/cursor/plugins) | create-verification-skill, maintain-verification-skill, create-formal-verification-skill, maintain-formal-verification-skill, statechart |
+| [cursor/plugins](https://github.com/cursor/plugins) | create-verification-skill, maintain-verification-skill, create-formal-verification-skill, maintain-formal-verification-skill, statechart, in-your-own-words |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | web-design-guidelines, vercel-react-best-practices |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | modern-web-guidance |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | handoff |
@@ -54,6 +54,7 @@ npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintai
 npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/create-formal-verification-skill -g -y
 npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-formal-verification-skill -g -y
 npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/statechart -g -y
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words -g -y
 ```
 
 ### chimstack이 기대는 스킬
