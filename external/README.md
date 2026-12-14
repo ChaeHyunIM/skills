@@ -30,17 +30,20 @@ npx skills update -g          # 받은 스킬 전부 갱신
 | [emilkowalski/skill](https://github.com/emilkowalski/skill) | 전부 (`--skill '*'`) |
 | [planetscale/database-skills](https://github.com/planetscale/database-skills) | postgres |
 | [mobbin/skills](https://github.com/mobbin/skills) | 전부. 공식 README대로 `npx skills add mobbin/skills -g -y`. MCP는 Claude가 claude.ai 커넥터, Codex가 `codex mcp add`로 붙인다 |
-| [cursor/plugins](https://github.com/cursor/plugins) | create-verification-skill, maintain-verification-skill |
+| [cursor/plugins](https://github.com/cursor/plugins) | create-verification-skill, maintain-verification-skill, create-formal-verification-skill, maintain-formal-verification-skill, statechart |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | web-design-guidelines, vercel-react-best-practices |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | modern-web-guidance |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | handoff |
 | [humanlayer/skills](https://github.com/humanlayer/skills) | show-me, narrow-react-prop-types |
 
-### cursor/plugins의 검증 스킬 두 개
+### cursor/plugins의 검증 스킬
 
 `create-verification-skill` · `maintain-verification-skill`은 원본을 고치지 않는다. 원본은 프로젝트 검증 스킬을
 `.cursor/skills/`에 만들고 찾지만 우리는 `.agents/skills/`를 쓴다. 이 차이는 공통 전역 지침(`agents/AGENTS.md`)과 `agent-loop` 계약에서 `.cursor/skills/`를 `.agents/skills/`로 바꿔 읽게 해서 맞춘다.
 그래서 `npx skills update`로 그대로 갱신해도 된다.
+
+`create-formal-verification-skill` · `maintain-formal-verification-skill`도 원본 그대로 쓴다. 이 둘은 `.cursor/skills/` 경로를 쓰지 않아 바꿔 읽을 것이 없다.
+TLA+ 모델을 만들면 결과를 `statechart` 스킬로 읽으라고 하므로 함께 받는다. `statechart`는 처음 실행할 때 `mise`로 TLC와 Java를 내려받는다.
 
 받을 때는 `pstack/skills/` 경로를 직접 준다. 이름만 주면 같은 레포의 Claude Code용 사본(`harness/pstack/claude-code/`)이
 잡히는데, 이 사본은 스킬 폴더 밖의 문서를 읽으라고 해서 링크가 깨진다.
@@ -48,6 +51,9 @@ npx skills update -g          # 받은 스킬 전부 갱신
 ```bash
 npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill -g -y
 npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-verification-skill -g -y
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/create-formal-verification-skill -g -y
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-formal-verification-skill -g -y
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/statechart -g -y
 ```
 
 ### chimstack이 기대는 스킬
