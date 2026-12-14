@@ -13,3 +13,9 @@
 - 확인한 사실(2026-11-12): 처음에는 이미지 위에 SVG를 얹은 HTML을 headless Chrome으로 찍었다. Claude Code에서는 됐지만, `codex exec --sandbox workspace-write` 안에서는 Chrome이 시작하자마자 `SIGABRT`(exit 134)로 죽었다. `codex sandbox`로 재현해 `--no-sandbox`, `--single-process`, `--disable-features=MachPortRendezvous`를 각각 붙여 봐도 같았다. 같은 샌드박스에서 ImageMagick은 정상으로 그렸고, Claude Code와 Codex의 출력은 픽셀 단위로 같았다.
 - 현재 규칙: `scripts/annotate.mjs`는 Node와 ImageMagick만 쓴다. 화살촉 좌표는 스크립트가 계산해 ImageMagick에는 도형만 넘긴다.
 - 다시 확인할 상황: Codex 샌드박스가 Mach 통신을 허용하거나, 표시에 글꼴·그림자처럼 ImageMagick으로 그리기 어려운 요소가 필요해질 때.
+
+**이미지마다 번호를 그릴지 먼저 정하고, 번호 설명은 표로 쓴다.**
+
+- 확인한 사실(2026-12-14): doko PR #582와 #677에서 화면 일부만 바뀐 Before·After를 번호 없이 올렸다가 두 번 다 사용자가 지적했다. #677에서는 번호를 그린 뒤에도 설명을 일반 목록으로 써서, 마크다운의 다른 기능으로 더 잘 보이게 해 달라는 요청을 다시 받았다.
+- 현재 규칙: «바로 보이지 않으면 그린다»는 조건 대신, 첨부하기 전에 이미지마다 그릴지 정한다. 설명은 Before·After 표 안의 행이나 번호 표로 쓴다.
+- 다시 확인할 상황: 바뀐 곳이 많아 표가 이미지보다 길어지거나, 번호가 필요 없는 이미지에도 표가 붙는 일이 생길 때.
