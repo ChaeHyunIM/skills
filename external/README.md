@@ -33,6 +33,7 @@ npx skills update -g          # 받은 스킬 전부 갱신
 | [cursor/plugins](https://github.com/cursor/plugins) | create-verification-skill, maintain-verification-skill, create-formal-verification-skill, maintain-formal-verification-skill, statechart, in-your-own-words |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | web-design-guidelines, vercel-react-best-practices |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | modern-web-guidance |
+| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | chrome-devtools-cli, debug-optimize-lcp. CLI가 먼저 있어야 한다: `npm i -g chrome-devtools-mcp@latest`. 스킬을 갱신할 때 CLI도 같이 올린다 |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | handoff |
 | [humanlayer/skills](https://github.com/humanlayer/skills) | show-me, narrow-react-prop-types |
 
