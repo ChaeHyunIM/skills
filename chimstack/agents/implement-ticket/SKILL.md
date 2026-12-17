@@ -42,7 +42,7 @@ bash "$SKILL_DIR/../agent-loop/scripts/prepare-worktree.sh" <ascii-slug> [<base>
 ## 티켓 상태와 남은 일
 
 - 구현과 검증 결과가 준비됐으면 Status를 `In Review`로 바꾼다.
-- 해결하지 못한 구현 오류, 제품 결정, base 충돌이 있으면 Status는 그대로 두고 `blocked` 라벨을 붙인다. 이유와 다시 시작하는 방법을 적는다. 열린 PR에 base 충돌만 남았다면 `land`로 이어갈 수 있다. PR이 아직 없으면 구현을 이어가 PR부터 준비한다.
+- 해결하지 못한 구현 오류, 제품 결정, base 충돌이 있으면 Status는 그대로 둔다. 이유와 다시 시작하는 방법을 PR에 적고 사용자에게 보고한다. 열린 PR에 base 충돌만 남았다면 `land`로 이어갈 수 있다. PR이 아직 없으면 구현을 이어가 PR부터 준비한다.
 - 남은 검증은 `verify <N>`으로 이어갈 수 있다고 안내한다.
 
 이슈의 완료 조건 체크박스는 바꾸지 않는다.

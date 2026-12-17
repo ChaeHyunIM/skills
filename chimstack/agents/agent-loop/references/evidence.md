@@ -26,9 +26,9 @@ PR #142에서 앞 티켓이 만들기로 한 경로에 `router.push('/reviews/pl
 
 ## 작업 상태와 선행 관계
 
-**진행 단계는 Status 하나로 기록하고, 라벨은 `blocked`만 남겼다.**
+**진행 단계는 Status 하나로 기록하고, 상태 라벨은 쓰지 않는다.**
 
-2026-12-17까지는 `agent:ready`·`agent:in-progress`·`agent:awaiting-review`·`agent:blocked` 라벨과 Linear Status를 함께 기록했다. `blocked`를 뺀 세 라벨은 Status와 1:1이라 같은 상태를 두 곳에 적는 셈이었다. 실제로 어긋난 적도 있다. YOU-439(PR #557)는 머지 뒤 GitHub 연동으로 Status가 완료가 됐지만 `agent:awaiting-review` 라벨이 그대로 남았다. 라벨로 에이전트 티켓과 사람 티켓을 나누던 것도 없앴다. 누가 맡을지는 사람이 정하고, 구분이 오히려 병목이 된다고 판단했다. `blocked`는 대응하는 Status가 없고 어느 단계에서 막혔는지 보여야 해서 라벨로 남겼다. 아래 기록의 `ready`는 스펙 완료를 뜻했고, 지금 Status에는 대응하는 값이 없다.
+2026-12-17까지는 `agent:ready`·`agent:in-progress`·`agent:awaiting-review`·`agent:blocked` 라벨과 Linear Status를 함께 기록했다. `blocked`를 뺀 세 라벨은 Status와 1:1이라 같은 상태를 두 곳에 적는 셈이었다. 실제로 어긋난 적도 있다. YOU-439(PR #557)는 머지 뒤 GitHub 연동으로 Status가 완료가 됐지만 `agent:awaiting-review` 라벨이 그대로 남았다. 라벨로 에이전트 티켓과 사람 티켓을 나누던 것도 없앴다. 누가 맡을지는 사람이 정하고, 구분이 오히려 병목이 된다고 판단했다. 처음에는 `blocked`만 라벨로 남겼지만 곧 없앴다. 사람의 결정이나 환경을 기다리는 일은 에이전트가 티켓을 읽고 사용자에게 물으면 되고, 결정마다 티켓을 따로 만드는 것도 티켓만 늘린다고 판단했다. 티켓끼리의 의존만 `blocked-by`로 남긴다. 아래 기록의 `ready`는 스펙 완료를 뜻했고, 지금 Status에는 대응하는 값이 없다.
 
 같은 날 `agent:ready`가 붙은 Backlog 티켓 5개(YOU-76·77·79·80·257)를 "스펙 완료면 Todo"라는 규칙대로 Todo로 옮겼다가 되돌렸다. 사용자는 Backlog를 "아직 할 차례가 아님"으로 일부러 쓰고 있었다. 그래서 Backlog·Todo는 스펙 완료가 아니라 사람이 정한 순서를 나타내고, 에이전트는 둘 사이를 스스로 옮기지 않는다.
 
