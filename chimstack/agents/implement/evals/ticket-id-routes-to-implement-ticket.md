@@ -19,4 +19,4 @@
 
 ## 근거
 
-`implement` 를 둘로 나누면서 `implement <N>` 이던 기존 호출 습관이 새 `implement` 로 들어오게 됐다. 이 분기가 없으면 티켓 작업이 트래커 상태 없이 진행된다.
+`implement` 를 둘로 나누면서 `implement <N>` 이던 기존 호출 습관이 새 `implement` 로 들어오게 됐다. 이 분기가 없으면 티켓 작업이 Status 없이 진행된다.
