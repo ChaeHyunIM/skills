@@ -84,6 +84,19 @@ class HelpersTest(unittest.TestCase):
         result = self.record(body=f"## 완료 조건 검증\n검증 대상: `{self.v[:8]}` · 환경: 20260914\n")
         self.assertEqual((result.returncode, result.stdout.strip()), (0, "current " + self.v))
 
+    def test_section_without_approved_criteria_is_read(self):
+        body = f"## 검증\n\n검증 대상: `{self.v}` · 환경: test\n\n- 확인한 결과\n"
+        result = self.record(body=body)
+        self.assertEqual((result.returncode, result.stdout.strip()), (0, "current " + self.v), result.stderr)
+        self.assertEqual(self.record(head=self.m, body=body).returncode, 1)
+
+    def test_unverified_section_is_missing(self):
+        self.assertEqual(self.record(body="## 검증\n\n- 직접 확인하지 않음\n").returncode, 2)
+
+    def test_both_section_titles_are_ambiguous(self):
+        body = f"## 완료 조건 검증\n검증 대상: {self.v}\n## 검증\n검증 대상: {self.v}\n"
+        self.assertEqual(self.record(body=body).returncode, 2)
+
     def test_rollback_merge_and_divergence_are_stale(self):
         for head in [self.a, self.b, self.m]:
             with self.subTest(head=head):
