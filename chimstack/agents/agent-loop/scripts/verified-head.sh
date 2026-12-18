@@ -28,7 +28,7 @@ parsed=$(printf '%s' "$json" | node -e '
     const pr = { body: raw.body, headRefOid: raw.headRefOid ?? raw.head?.sha, headRefName: raw.headRefName ?? raw.head?.ref };
     if (!/^[0-9a-f]{40}$/.test(pr.headRefOid) || typeof pr.headRefName !== "string" || /[\s\x00-\x1f]/.test(pr.headRefName)) throw Error("invalid PR head");
     const body = pr.body ?? "";
-    const sections = [...body.matchAll(/^## 완료 조건 검증[ \t]*\r?$/gm)];
+    const sections = [...body.matchAll(/^## (?:완료 조건 )?검증[ \t]*\r?$/gm)];
     if (sections.length !== 1) throw Error("verification section missing or ambiguous");
     const rest = body.slice(sections[0].index + sections[0][0].length);
     const next = rest.search(/^#{1,2} /m);
