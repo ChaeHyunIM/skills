@@ -1,7 +1,6 @@
 ---
 name: implement-ticket
-description: 지정한 티켓을 별도 worktree에서 구현하고 검증한 뒤, 결과를 적은 PR을 준비한다.
-disable-model-invocation: true
+description: 티켓을 별도 worktree에서 구현하고 검증해 PR로 올려 달라고 할 때 사용한다. "572 마저 구현해보자", "566으로 시작해", "이 티켓 구현 시작해줘"처럼 티켓 번호나 티켓을 가리키는 요청이 해당한다. 티켓의 구현 방법·순서·상태를 묻는 질문이나 티켓을 만들어 달라는 요청(to-tickets)에는 쓰지 않는다.
 ---
 
 # implement-ticket

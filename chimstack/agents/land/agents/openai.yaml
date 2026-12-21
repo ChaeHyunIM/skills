@@ -3,4 +3,4 @@ interface:
   short_description: "지정하거나 확인한 PR에 최신 base를 반영하고 검사한 뒤 병합합니다."
   default_prompt: "$land로 이번에 내가 지정하거나 확인한 PR을 병합해 줘."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
