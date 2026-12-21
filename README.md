@@ -70,7 +70,7 @@ npx skills add ChaeHyunIM/skills -g
 npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/workflow-tiering -g -a claude-code --copy
 ```
 
-갱신은 `npx skills update -g`, 새로 생긴 스킬까지 받으려면 `npx skills update -g --discover`.
+갱신은 `npx skills update -g`. 새로 생긴 스킬은 `npx skills add ChaeHyunIM/skills -g --skill <이름>` 으로 받는다.
 
 `--skill` 로 일부만 고를 때는 「작업 흐름」 묶음을 한 번에 받는다. 하나라도 빠지면 남은 스킬의 링크가 깨진다.
 
@@ -92,7 +92,7 @@ npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement impl
 
 ## 스킬을 새로 만들 때
 
-`skills/<이름>/SKILL.md` 를 만들어 push 한 뒤 `npx skills update -g --discover` 로 받는다.
+`skills/<이름>/SKILL.md` 를 만들어 push 한 뒤 `npx skills add ChaeHyunIM/skills -g --skill <이름>` 으로 받는다.
 `~/.agents/skills`, `~/.claude/skills` 에 설치된 사본은 고치지 않는다. 다음 갱신 때 덮어쓰인다.
 
 Claude Code 전용이면 `claude/skills/<이름>/` 에 만들고, 「스킬만 쓸 때」에 `-a claude-code --copy` 설치 명령을 더해 그 명령으로 받는다.
