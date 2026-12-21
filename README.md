@@ -1,6 +1,6 @@
 # skills
 
-Claude Code · Codex 등 코딩 에이전트가 읽는 스킬입니다.
+Claude Code · Codex 등 코딩 에이전트에서 사용하는 스킬입니다.
 
 ## 스킬
 
