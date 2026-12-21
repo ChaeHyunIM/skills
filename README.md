@@ -75,29 +75,21 @@ npx skills add ChaeHyunIM/skills -g
 npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/workflow-tiering -g -a claude-code --copy
 ```
 
-갱신은 `npx skills update -g`. `--skill` 로 일부만 고를 때는 「작업 흐름」 묶음을 한 번에 받는다. 하나라도 빠지면 남은 스킬의 링크가 깨진다.
+갱신은 `npx skills update -g`, 새로 생긴 스킬까지 받으려면 `npx skills update -g --discover`.
+
+`--skill` 로 일부만 고를 때는 「작업 흐름」 묶음을 한 번에 받는다. 하나라도 빠지면 남은 스킬의 링크가 깨진다.
 
 ```bash
 npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement implement-ticket verify land code-quality write-pr teardown
 ```
 
-### 고쳐 쓸 때
+### 전역 지침
 
-클론한 저장소 루트에서 링크를 건다. 고친 내용이 다시 설치하지 않아도 바로 반영된다.
+`npx skills` 는 스킬만 설치한다. 지침 문서는 클론한 저장소 루트에서 링크한다.
 
 ```bash
 ln -sfn "$PWD/claude/CLAUDE.md" ~/.claude/CLAUDE.md
 ln -sfn "$PWD/agents/AGENTS.md" ~/.codex/AGENTS.md
-
-mkdir -p ~/.agents/skills ~/.claude/skills
-for d in skills/*/; do
-  n=$(basename "$d")
-  ln -sfn "$PWD/skills/$n" ~/.agents/skills/$n
-  ln -sfn ../../.agents/skills/$n ~/.claude/skills/$n
-done
-for d in claude/skills/*/; do
-  ln -sfn "$PWD/claude/skills/$(basename "$d")" ~/.claude/skills/$(basename "$d")
-done
 ```
 
 `-f` 는 목적지를 말없이 지우므로 실파일이 있으면 먼저 옮겨 둔다. 받아올 스킬은 `external/README.md` 대로 설치한다.
@@ -116,14 +108,9 @@ done
 
 ## 스킬을 새로 만들 때
 
-저장소 루트에서 만들고 링크한다.
+`skills/<이름>/SKILL.md` 를 만들어 push 한 뒤 `npx skills update -g --discover` 로 받는다.
+`~/.agents/skills`, `~/.claude/skills` 에 설치된 사본은 고치지 않는다. 다음 갱신 때 덮어쓰인다.
 
-```bash
-mkdir -p skills/<이름>
-ln -s "$PWD/skills/<이름>" ~/.agents/skills/<이름>
-ln -s ../../.agents/skills/<이름> ~/.claude/skills/<이름>
-```
-
-Claude Code 전용이면 `claude/skills/<이름>/` 에 만들고 `~/.claude/skills/<이름>` 에 직접 링크한다. `~/.agents/skills` 는 거치지 않는다. 「스킬만 쓸 때」에 설치 명령을 더한다.
+Claude Code 전용이면 `claude/skills/<이름>/` 에 만들고, 「스킬만 쓸 때」에 `-a claude-code --copy` 설치 명령을 더해 그 명령으로 받는다.
 
 어느 쪽이든 위 스킬 표에 한 줄 더한다.
