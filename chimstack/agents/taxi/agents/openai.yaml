@@ -1,0 +1,6 @@
+interface:
+  display_name: "Taxi"
+  short_description: "worktree나 PR 없이 현재 브랜치에서 바로 고치고 커밋합니다."
+  default_prompt: "$taxi로 현재 브랜치에서 바로 고치고 커밋해 줘."
+policy:
+  allow_implicit_invocation: false
