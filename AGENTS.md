@@ -1,0 +1,30 @@
+# AGENTS.md
+
+이 저장소의 스킬을 추가하거나 고칠 때 지키는 규칙이다.
+
+## 스킬 추가
+
+- 새 스킬은 `skills/<이름>/SKILL.md`로 만들고, README 「스킬」 표에 한 줄 더한다.
+- Claude Code에만 있는 기능(Workflow·Agent·Artifact, `claude -p`, 내장 슬래시 명령, hook·플러그인)에 기대는 스킬은 `claude/skills/<이름>/`에 둔다. `skills` CLI는 이 경로를 찾지 않으므로 README 설치 절에 `npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/<이름> -g -a claude-code --copy`를 더한다.
+- `.claude-plugin` manifest를 두지 않는다. `skills` CLI가 이 manifest를 모든 에이전트에 똑같이 읽는다.
+
+## 스킬끼리의 참조
+
+- 이 저장소의 스킬끼리는 형제 상대 경로(`../agent-loop/CONTRACT.md`)로 읽는다.
+- 다른 스킬이 읽는 공유 폴더에도 SKILL.md를 둔다. 없으면 `skills` CLI가 설치하지 않는다. 직접 호출되지 않게 frontmatter에 `disable-model-invocation: true`와 `user-invocable: false`를, `agents/openai.yaml`에 `allow_implicit_invocation: false`를 둔다.
+- 외부 스킬은 이 저장소에 넣지 않고 `external/README.md`에 출처와 고른 스킬을 적는다. 외부 스킬을 읽을 때는 `~/.agents/skills/<이름>/SKILL.md`로 가리킨다.
+- 문체 문서 경로를 스킬에 적지 않는다. "사용자 지침이 문체 문서를 지정했으면 읽는다"고만 쓴다.
+
+## 런타임별 설정
+
+- `agents/openai.yaml`은 Codex만 읽는다. Claude Code의 호출 정책은 SKILL.md frontmatter의 `disable-model-invocation`이다.
+
+## 검사
+
+- `agent-loop` 스크립트를 고쳤으면 `cd skills/agent-loop && python3 -m unittest discover -s tests`를 돌린다.
+- 스킬을 추가하거나 옮겼으면 `npx skills add . --list`로 의도한 스킬만 잡히는지 본다.
+
+## 설치된 사본
+
+- `~/.agents/skills`, `~/.claude/skills`에 설치된 사본은 고치지 않는다. 다음 갱신 때 덮어쓰인다. 이 저장소를 고쳐 push한 뒤 새 스킬은 `npx skills add ChaeHyunIM/skills -g --skill <이름>`, 고친 스킬은 `npx skills update -g`로 받는다.
+- 스킬 이름 없이 `npx skills update --discover`를 돌리지 않는다. 설치 기록에 있는 모든 외부 저장소의 새 스킬까지 깔린다.
