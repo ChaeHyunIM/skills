@@ -30,7 +30,6 @@ Claude Code · Codex 등 코딩 에이전트가 읽는 스킬.
 | `reorg-commits` | 두 커밋 사이의 커밋을 관심사별로 다시 묶는다 |
 | `write-worklog` | 개발 세션을 워크로그 파일로 남긴다 |
 | `sweep-mac` | Mac 디스크에서 지워도 되는 것을 찾아 승인받고 지운다 |
-| `workflow-tiering` | **Claude Code 전용.** Workflow 스크립트와 서브에이전트의 model·effort를 단계마다 정한다 |
 
 ## 구조
 
@@ -67,7 +66,7 @@ SKILL.md 가 있어야 `skills` CLI 가 설치하므로 두되, 직접 호출되
 npx skills add ChaeHyunIM/skills -g
 
 # Claude Code 전용 스킬. --copy 가 없으면 다른 에이전트에도 보인다
-npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/workflow-tiering -g -a claude-code --copy
+npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/<이름> -g -a claude-code --copy
 ```
 
 갱신은 `npx skills update -g`. 새로 생긴 스킬은 `npx skills add ChaeHyunIM/skills -g --skill <이름>` 으로 받는다.
