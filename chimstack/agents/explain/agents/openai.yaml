@@ -1,0 +1,6 @@
+interface:
+  display_name: "Explain"
+  short_description: "직전 답변에서 이해되지 않은 부분을 빠진 맥락을 채워 다시 설명합니다."
+  default_prompt: "$explain으로 직전 답변을 다시 설명해 줘."
+policy:
+  allow_implicit_invocation: true
