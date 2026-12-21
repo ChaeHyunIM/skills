@@ -1,7 +1,6 @@
 # skills
 
-Claude Code · Codex 등 코딩 에이전트가 읽는 스킬과 전역 지침 문서.
-런타임 설정(`settings.json`, MCP, 플러그인 목록 등)은 여기 두지 않는다.
+Claude Code · Codex 등 코딩 에이전트가 읽는 스킬과 전역 지침.
 
 ## 스킬
 
