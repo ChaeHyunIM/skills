@@ -1,6 +1,6 @@
 # skills
 
-Claude Code · Codex 등 코딩 에이전트가 읽는 스킬과 전역 지침.
+Claude Code · Codex 등 코딩 에이전트가 읽는 스킬.
 
 ## 스킬
 
@@ -42,11 +42,7 @@ skills/<이름>/                  직접 만든 스킬, 런타임 중립 — 어
   evals/                        스킬이 지켜야 할 상황별 기대 동작
   agents/openai.yaml            Codex 용 표시 이름과 호출 정책. Claude Code 는 읽지 않는다
 claude/
-  CLAUDE.md                     공통 지침을 불러오는 Claude Code 전역 지침
   skills/<이름>/                직접 만든 스킬, Claude Code 전용 — Workflow · Agent · Artifact 에 의존
-agents/
-  AGENTS.md                     Codex·Claude Code 공통 전역 지침
-  SOUL.md                       채현의 말투·소통 방식 공통 원본
 external/
   README.md                     받아온 스킬의 출처·설치 명령 (파일은 두지 않는다)
 ```
@@ -60,8 +56,7 @@ SKILL.md 가 있어야 `skills` CLI 가 설치하므로 두되, 직접 호출되
 **받아온 스킬** — 남이 만든 스킬은 여기 넣지 않고 `external/README.md` 에 출처와 설치 명령만 적는다.
 이 저장소의 스킬이 받아온 스킬을 읽을 때는 `~/.agents/skills/<이름>/SKILL.md` 로 가리킨다.
 
-**말투 문서** — `agents/SOUL.md` 는 다른 사람에게 전달할 글을 쓸 때 읽는다. `agents/AGENTS.md` 에서 연결한다.
-스킬은 이 파일을 직접 가리키지 않고 "사용자 지침이 말투 문서를 지정했으면 읽는다"고만 적는다.
+**말투 문서** — 스킬은 특정 말투 문서를 가리키지 않고 "사용자 지침이 말투 문서를 지정했으면 읽는다"고만 적는다.
 
 ## 설치
 
@@ -82,17 +77,6 @@ npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/work
 ```bash
 npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement implement-ticket verify land code-quality write-pr teardown
 ```
-
-### 전역 지침
-
-`npx skills` 는 스킬만 설치한다. 지침 문서는 클론한 저장소 루트에서 링크한다.
-
-```bash
-ln -sfn "$PWD/claude/CLAUDE.md" ~/.claude/CLAUDE.md
-ln -sfn "$PWD/agents/AGENTS.md" ~/.codex/AGENTS.md
-```
-
-`-f` 는 목적지를 말없이 지우므로 실파일이 있으면 먼저 옮겨 둔다. 받아올 스킬은 `external/README.md` 대로 설치한다.
 
 ### 권장 도구
 
