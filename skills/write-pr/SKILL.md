@@ -155,10 +155,10 @@ call tree diff 예시:
 
 형식별 예시는 [show-me](~/.agents/skills/show-me/SKILL.md)를 참고한다. 별도 HTML 파일을 열어야 하는 형식은 PR 본문에 쓰지 않는다.
 
-call tree는 [calldiff](https://github.com/tanishqkancharla/calldiff)로 추출한 뒤 리뷰에 필요한 부분만 남긴다. `pnpm`이 있으면 별도 설치 없이 `pnpm dlx`로 실행한다. `pnpm`이 없거나 패키지를 받지 못하면 diff를 직접 읽고 call tree를 쓴다. 추출하지 못했다는 사실은 본문에 적지 않는다.
+call tree는 [calldiff](https://github.com/tanishqkancharla/calldiff)로 추출한 뒤 리뷰에 필요한 부분만 남긴다. JS 패키지 매니저로 설치 없이 실행한다. 실행하지 못하거나 패키지를 받지 못하면 diff를 직접 읽고 call tree를 쓴다. 추출하지 못했다는 사실은 본문에 적지 않는다.
 
 ```bash
-pnpm dlx calldiff@latest diff <base-sha> <head-sha> --file <진입 파일> --max-depth 2
+npx -y calldiff@latest diff <base-sha> <head-sha> --file <진입 파일> --max-depth 2
 ```
 
 출력이 너무 길어지지 않도록 진입점을 지정한다. 라우트 파일처럼 export된 함수가 없으면 `--entry <함수명>`을 쓴다. 출력에서 쿼리 빌더·표준 라이브러리 호출을 제외하고, `+`·`-` 줄과 부모 노드만 남긴다. 위 예시처럼 짧게 정리한다.
