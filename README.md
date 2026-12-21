@@ -54,8 +54,6 @@ agents/
   SOUL.md                       채현의 말투·소통 방식 공통 원본
 external/
   README.md                     받아온 스킬의 출처·설치 명령 (파일은 두지 않는다)
-codex/
-  AGENTS.md                     예전 설치가 가리키던 경로를 살려 둔 링크. 지금 설치는 쓰지 않는다
 ```
 
 `skills/<이름>/SKILL.md` 는 [`skills` CLI](https://github.com/vercel-labs/skills) 가 기본으로 찾는 위치다.
