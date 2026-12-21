@@ -6,21 +6,22 @@ Before writing or editing a Workflow script, and before spawning multiple subage
 
 `/code-review` is no exception when it generates a local workflow. Invoke `workflow-tiering` before creating the script and apply the five-stage assignment (Scope · Find · Verify · Sweep · Synthesize) from that skill's `/code-review` section. A level passed by the user (high · xhigh · max) is a **ceiling**, not a flat value for every stage.
 
-## Creating a new skill — home is `chimstack/agents/` in the skills repo
+## Creating a new skill — home is `skills/` in the skills repo
 
-The skills repo (`~/Desktop/skills`) holds **only skills the user wrote**, under `chimstack/`. Claude Code runs **alongside other coding agents** (Codex and others), so a new skill's canonical copy lives in the runtime-neutral `chimstack/agents/<name>/`. It reaches the runtimes through `~/.agents/skills/<name>` (a symlink into the repo), and `~/.claude/skills/<name>` is a relative symlink to that. This holds even when `/skill-creator` is invoked — if the skill-creator skill says to write directly into `~/.claude/skills/` or `~/.agents/skills/`, this rule wins.
+The skills repo is the git repo that `~/.claude/CLAUDE.md` symlinks into; find it with `REPO=$(dirname "$(dirname "$(readlink -f ~/.claude/CLAUDE.md)")")` instead of assuming a path. It holds **only skills the user wrote**, laid out the way `npx skills` expects: `skills/<name>/SKILL.md`, so anyone can install them with `npx skills add ChaeHyunIM/skills`. Claude Code runs **alongside other coding agents** (Codex and others), so a new skill's canonical copy lives in the runtime-neutral `$REPO/skills/<name>/`. On the user's machine it reaches the runtimes through `~/.agents/skills/<name>` (an absolute symlink into the repo, so edits apply without reinstalling), and `~/.claude/skills/<name>` is a relative symlink to that. This holds even when `/skill-creator` is invoked — if the skill-creator skill says to write directly into `~/.claude/skills/` or `~/.agents/skills/`, this rule wins.
 
 ```bash
-mkdir -p ~/Desktop/skills/chimstack/agents/<name>
-ln -s ~/Desktop/skills/chimstack/agents/<name> ~/.agents/skills/<name>
+REPO=$(dirname "$(dirname "$(readlink -f ~/.claude/CLAUDE.md)")")
+mkdir -p "$REPO/skills/<name>"
+ln -s "$REPO/skills/<name>" ~/.agents/skills/<name>
 ln -s ../../.agents/skills/<name> ~/.claude/skills/<name>
 ```
 
-`~/.agents/skills/` itself is a **real directory**: skills installed from others (`npx skills`) live there as real files and are never copied into the repo. When the user adds someone else's skill, record its source and chosen skill names in the repo's `external/README.md` instead. A chimstack skill that reads an external one points at `~/.agents/skills/<name>/SKILL.md`, not a relative path — external skills are outside the repo.
+`~/.agents/skills/` itself is a **real directory**: skills installed from others (`npx skills`) live there as real files and are never copied into the repo. When the user adds someone else's skill, record its source and chosen skill names in the repo's `external/README.md` instead. A skill in this repo that reads an external one points at `~/.agents/skills/<name>/SKILL.md`, not a relative path — external skills are outside the repo. Skills in this repo that read each other use sibling relative paths (`../agent-loop/CONTRACT.md`), so they must be installed side by side; a shared folder that others read needs its own `SKILL.md` to be installed at all.
 
-### Exception — Claude-specific skills go in `chimstack/claude/`
+### Exception — Claude-specific skills go in `claude/skills/`
 
-If a skill depends on **functionality that only exists in Claude Code**, create it under `chimstack/claude/<name>/` and link `~/.claude/skills/<name>` straight to it (not through `~/.agents/skills`, or Codex would pick it up). The single test is: «would this skill still work in another runtime?» Any one of the following makes it Claude-specific:
+If a skill depends on **functionality that only exists in Claude Code**, create it under `$REPO/claude/skills/<name>/` and link `~/.claude/skills/<name>` straight to it (not through `~/.agents/skills`, or Codex would pick it up). `npx skills` does not look in `claude/skills/`, so `npx skills add ChaeHyunIM/skills` leaves it out; it is installed by its own path with `-a claude-code --copy`. Do not add a `.claude-plugin` manifest to separate it: `npx skills` reads those manifests for every agent. The single test is: «would this skill still work in another runtime?» Any one of the following makes it Claude-specific:
 
 - The skill drives Workflow tool scripts, Agent subagents, or Artifacts
 - It relies on nested-session tricks such as `claude -p` or `--output-format stream-json`

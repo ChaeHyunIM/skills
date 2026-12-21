@@ -1,0 +1,5 @@
+interface:
+  display_name: "agent-loop"
+  short_description: "to-tickets · implement · verify · land가 함께 읽는 공유 규칙입니다."
+policy:
+  allow_implicit_invocation: false

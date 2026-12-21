@@ -2,7 +2,7 @@
 
 다른 사람이 만든 스킬을 어디서 어떻게 받는지 적은 목록이다. 스킬 파일은 이 저장소에 두지 않는다.
 
-- 설치 위치: `~/.agents/skills/` (실제 디렉터리). 직접 만든 스킬은 같은 곳에 `chimstack/`을 가리키는 심링크로 들어간다.
+- 설치 위치: `~/.agents/skills/` (실제 디렉터리). 직접 만든 스킬은 같은 곳에 이 저장소의 `skills/`를 가리키는 심링크로 들어간다.
 - 설치 기록: `~/.agents/.skill-lock.json`. `skills` CLI가 쓰는 이 머신의 상태라서 저장소에 넣지 않는다.
 - 새 머신에서는 에이전트에게 "external/README.md대로 설치해줘"라고 하면 된다.
 
@@ -58,9 +58,9 @@ npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/statech
 npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words -g -y
 ```
 
-### chimstack이 기대는 스킬
+### 이 저장소의 스킬이 기대는 스킬
 
-아래 스킬은 `chimstack/` 스킬이 읽는다.
+아래 스킬은 이 저장소의 `skills/` 스킬이 읽는다.
 
 - `write-pr` → show-me. `~/.agents/skills/show-me/SKILL.md`로 직접 읽으므로 지우면 깨진다.
 - `code-quality` → postgres, modern-web-guidance, web-design-guidelines, vercel-react-best-practices, narrow-react-prop-types, turborepo.
