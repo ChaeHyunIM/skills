@@ -40,14 +40,9 @@ skills/<이름>/                  직접 만든 스킬, 런타임 중립 — 어
   scripts/                      스킬이 실행하는 스크립트
   evals/                        스킬이 지켜야 할 상황별 기대 동작
   agents/openai.yaml            Codex 용 표시 이름과 호출 정책. Claude Code 는 읽지 않는다
-claude/
-  skills/<이름>/                직접 만든 스킬, Claude Code 전용 — Workflow · Agent · Artifact 에 의존
 external/
   README.md                     받아온 스킬의 출처·설치 명령 (파일은 두지 않는다)
 ```
-
-**`skills/` 와 `claude/skills/`** — Workflow · Agent · Artifact 처럼 Claude Code 에만 있는 기능을 쓰는 스킬만 `claude/skills/` 에 둔다.
-`skills` CLI 는 `claude/skills/` 를 찾지 않는다. `.claude-plugin` manifest 는 두지 않는다. `skills` CLI 가 이걸 모든 에이전트에 읽는다.
 
 **`agent-loop`** — 작업 흐름 스킬과 `write-pr` · `code-quality` 가 `../agent-loop/…` 로 읽는 공유 규칙이다.
 SKILL.md 가 있어야 `skills` CLI 가 설치하므로 두되, 직접 호출되지 않게 막아 둔다.
@@ -62,11 +57,7 @@ SKILL.md 가 있어야 `skills` CLI 가 설치하므로 두되, 직접 호출되
 ### 스킬만 쓸 때
 
 ```bash
-# 런타임 중립 스킬 전부
 npx skills add ChaeHyunIM/skills -g
-
-# Claude Code 전용 스킬. --copy 가 없으면 다른 에이전트에도 보인다
-npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/<이름> -g -a claude-code --copy
 ```
 
 갱신은 `npx skills update -g`. 새로 생긴 스킬은 `npx skills add ChaeHyunIM/skills -g --skill <이름>` 으로 받는다.
@@ -94,6 +85,4 @@ npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement impl
 `skills/<이름>/SKILL.md` 를 만들어 push 한 뒤 `npx skills add ChaeHyunIM/skills -g --skill <이름>` 으로 받는다.
 `~/.agents/skills`, `~/.claude/skills` 에 설치된 사본은 고치지 않는다. 다음 갱신 때 덮어쓰인다.
 
-Claude Code 전용이면 `claude/skills/<이름>/` 에 만들고, 「스킬만 쓸 때」에 `-a claude-code --copy` 설치 명령을 더해 그 명령으로 받는다.
-
-어느 쪽이든 위 스킬 표에 한 줄 더한다.
+위 스킬 표에 한 줄 더한다.
