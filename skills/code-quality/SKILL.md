@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: React·TanStack Query·PostgreSQL·Turborepo·웹 UI 코드를 작성하기 전과 리뷰할 때, 스택에 맞는 기준을 고르기 위해 사용한다. React 코드에서는 다른 React 스킬보다 먼저 읽는다.
+description: React·TanStack Query·PostgreSQL·웹 UI 코드를 작성하기 전과 리뷰할 때, 스택에 맞는 기준을 고르기 위해 사용한다. React 코드에서는 다른 React 스킬보다 먼저 읽는다.
 ---
 
 # code-quality
@@ -43,12 +43,6 @@ description: React·TanStack Query·PostgreSQL·Turborepo·웹 UI 코드를 작�
 | 스택 | 다루는 코드 | 기준 |
 |---|---|---|
 | PostgreSQL | 스키마·쿼리·트랜잭션 | `postgres` |
-
-### 빌드·저장소 구조
-
-| 스택 | 다루는 코드 | 기준 |
-|---|---|---|
-| Turborepo (`turbo.json`) | 태스크·캐시·환경변수·패키지 경계 | `turborepo` |
 
 ## 표에 없는 스택
 

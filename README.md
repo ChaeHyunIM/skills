@@ -19,7 +19,7 @@ Claude Code · Codex 등 코딩 에이전트에서 사용하는 스킬입니다.
 | `verify` | 남은 완료 조건을 검증하거나 다시 확인해 PR에 기록합니다. 제품 코드는 고치지 않습니다 |
 | `land` | 지정한 PR에 최신 base를 반영하고 검사한 뒤 병합합니다 |
 | `teardown` | 끝난 작업의 worktree·브랜치·슬롯(로컬 DB·시뮬레이터)·서버를 지웁니다 |
-| `code-quality` | React·TanStack Query·PostgreSQL·Turborepo·웹 UI 코드에 맞는 기준을 고릅니다 |
+| `code-quality` | React·TanStack Query·PostgreSQL·웹 UI 코드에 맞는 기준을 고릅니다 |
 | `write-pr` | PR 본문을 쓰고 전후 비교·검증 기록물을 붙입니다 |
 | `agent-loop` | 위 스킬들이 함께 읽는 공유 규칙과 스크립트입니다. 직접 호출하지 않습니다 |
 
@@ -70,7 +70,7 @@ npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement impl
 | 외부 스킬 | 참조하는 스킬 | 없을 때 |
 |---|---|---|
 | `show-me` | `write-pr` | 형식별 예시 링크가 깨집니다 |
-| `postgres`, `modern-web-guidance`, `web-design-guidelines`, `vercel-react-best-practices`, `narrow-react-prop-types`, `turborepo` | `code-quality` | 해당 기준 없이 코드를 작성하거나 검토합니다 |
+| `postgres`, `modern-web-guidance`, `web-design-guidelines`, `vercel-react-best-practices`, `narrow-react-prop-types` | `code-quality` | 해당 기준 없이 코드를 작성하거나 검토합니다 |
 | `create-verification-skill`, `maintain-verification-skill` | `agent-loop` | 프로젝트 검증 스킬을 직접 작성해야 합니다 |
 
 ```bash
@@ -82,7 +82,6 @@ npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/create-
 npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-verification-skill -g
 ```
 
-`turborepo`는 Turborepo를 사용하는 저장소에 프로젝트 스킬로 설치합니다.
 `code-quality`는 프로젝트의 `.agents/skills/`를 먼저 확인하고, 없으면 `~/.agents/skills/`를 확인합니다.
 
 ### 권장 도구
