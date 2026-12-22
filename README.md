@@ -41,12 +41,10 @@ skills/<이름>/                  직접 만든 스킬. 런타임 중립이라 �
   scripts/                      스킬이 실행하는 스크립트
   agents/openai.yaml            Codex 용 표시 이름과 호출 정책. Claude Code 는 읽지 않습니다
 evals/<이름>/                   스킬이 지켜야 할 상황별 기대 동작. 스킬과 함께 설치되지 않습니다
-external/
-  README.md                     외부 스킬의 출처·설치 명령 (파일은 포함하지 않습니다)
 AGENTS.md                       이 저장소를 고치는 에이전트가 따르는 규칙
 ```
 
-일부 스킬은 외부 스킬을 함께 읽습니다. 필요한 외부 스킬과 설치 명령은 `external/README.md`에 있습니다.
+일부 스킬은 외부 스킬을 함께 읽습니다. 필요한 외부 스킬과 설치 명령은 「외부 스킬 의존성」에 있습니다.
 다른 사람에게 보낼 글을 쓰는 스킬은 사용자 지침에 지정된 문체 문서가 있으면 따릅니다.
 
 ## 설치
@@ -62,6 +60,28 @@ npx skills add ChaeHyunIM/skills -g
 ```bash
 npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement implement-ticket verify land code-quality write-pr teardown
 ```
+
+### 외부 스킬 의존성
+
+아래 외부 스킬은 이 저장소에 포함하지 않으므로 따로 설치합니다.
+
+| 외부 스킬 | 참조하는 스킬 | 없을 때 |
+|---|---|---|
+| `show-me` | `write-pr` | 형식별 예시 링크가 깨집니다 |
+| `postgres`, `modern-web-guidance`, `web-design-guidelines`, `vercel-react-best-practices`, `narrow-react-prop-types`, `turborepo` | `code-quality` | 해당 기준 없이 코드를 작성하거나 검토합니다 |
+| `create-verification-skill`, `maintain-verification-skill` | `agent-loop` | 프로젝트 검증 스킬을 직접 작성해야 합니다 |
+
+```bash
+npx skills add humanlayer/skills -g --skill show-me narrow-react-prop-types
+npx skills add planetscale/database-skills -g --skill postgres
+npx skills add GoogleChrome/modern-web-guidance -g --skill modern-web-guidance
+npx skills add vercel-labs/agent-skills -g --skill web-design-guidelines vercel-react-best-practices
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill -g
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-verification-skill -g
+```
+
+`turborepo`는 Turborepo를 사용하는 저장소에 프로젝트 스킬로 설치합니다.
+`code-quality`는 프로젝트의 `.agents/skills/`를 먼저 확인하고, 없으면 `~/.agents/skills/`를 확인합니다.
 
 ### 권장 도구
 

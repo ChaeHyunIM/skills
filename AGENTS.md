@@ -18,7 +18,7 @@
 
 - 이 저장소의 스킬끼리는 형제 상대 경로(`../agent-loop/CONTRACT.md`)로 읽는다.
 - 다른 스킬이 읽는 공유 폴더에도 SKILL.md를 둔다. 없으면 `skills` CLI가 설치하지 않는다. 직접 호출되지 않게 frontmatter에 `disable-model-invocation: true`와 `user-invocable: false`를, `agents/openai.yaml`에 `allow_implicit_invocation: false`를 둔다.
-- 외부 스킬은 이 저장소에 넣지 않고 `external/README.md`에 출처와 고른 스킬을 적는다. 외부 스킬을 읽을 때는 `~/.agents/skills/<이름>/SKILL.md`로 가리킨다.
+- 외부 스킬은 이 저장소에 넣지 않는다. 이 저장소의 스킬이 읽는 외부 스킬만 README 「외부 스킬 의존성」에 설치 명령과 함께 적는다. 외부 스킬을 읽을 때는 `~/.agents/skills/<이름>/SKILL.md`로 가리킨다.
 - 문체 문서 경로를 스킬에 적지 않는다. "사용자 지침이 문체 문서를 지정했으면 읽는다"고만 쓴다.
 
 ## 런타임별 설정
