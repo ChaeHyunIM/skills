@@ -19,9 +19,20 @@ Claude Code · Codex 등 코딩 에이전트에서 사용하는 스킬입니다.
 | `verify` | 남은 완료 조건을 검증하거나 다시 확인해 PR에 기록합니다. 제품 코드는 고치지 않습니다 |
 | `land` | 지정한 PR에 최신 base를 반영하고 검사한 뒤 병합합니다 |
 | `teardown` | 끝난 작업의 worktree·브랜치·슬롯(로컬 DB·시뮬레이터)·서버를 지웁니다 |
-| `code-quality` | React·TanStack·PostgreSQL·웹 UI 코드에 맞는 기준을 고릅니다 |
 | `write-pr` | PR 본문을 쓰고 전후 비교·검증 기록물을 붙입니다 |
 | `agent-loop` | 위 스킬들이 함께 읽는 공유 규칙과 스크립트입니다. 직접 호출하지 않습니다 |
+
+### 프로젝트 설정
+
+코드 품질 기준은 이 저장소에 포함하지 않습니다. 프로젝트마다 한 번 만들어 그 저장소에서 관리합니다.
+작업 흐름 스킬은 이렇게 만든 `.agents/skills/code-quality/`를 참조합니다. 없으면 프로젝트 지침과 주변 코드의 관례를 따릅니다.
+
+| 스킬 | 하는 일 |
+|---|---|
+| `create-code-quality` | 저장소를 조사해 스택과 관례에 맞는 코드 품질 스킬을 만듭니다. 사용자가 직접 호출할 때만 씁니다 |
+| `maintain-code-quality` | 만든 코드 품질 스킬을 현재 코드·스택과 대조해 갱신합니다. 사용자가 직접 호출할 때만 씁니다 |
+
+두 스킬의 구성은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)의 `create-verification-skill` · `maintain-verification-skill`에서 영감을 받았습니다.
 
 ### 그 밖
 
@@ -60,7 +71,7 @@ npx skills add ChaeHyunIM/skills -g
 `--skill` 로 일부만 고를 때는 「작업 흐름」 묶음을 한 번에 받습니다. 하나라도 빠지면 남은 스킬의 링크가 깨집니다.
 
 ```bash
-npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement implement-ticket verify land code-quality write-pr teardown
+npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement implement-ticket verify land write-pr teardown
 ```
 
 ### 외부 스킬 의존성
@@ -70,19 +81,13 @@ npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement impl
 | 외부 스킬 | 참조하는 스킬 | 없을 때 |
 |---|---|---|
 | `show-me` | `write-pr` | 형식별 예시 링크가 깨집니다 |
-| `postgres`, `modern-web-guidance`, `web-design-guidelines`, `vercel-react-best-practices`, `narrow-react-prop-types` | `code-quality` | 해당 기준 없이 코드를 작성하거나 검토합니다 |
 | `create-verification-skill`, `maintain-verification-skill` | `agent-loop` | 프로젝트 검증 스킬을 직접 작성해야 합니다 |
 
 ```bash
-npx skills add humanlayer/skills -g --skill show-me narrow-react-prop-types
-npx skills add planetscale/database-skills -g --skill postgres
-npx skills add GoogleChrome/modern-web-guidance -g --skill modern-web-guidance
-npx skills add vercel-labs/agent-skills -g --skill web-design-guidelines vercel-react-best-practices
+npx skills add humanlayer/skills -g --skill show-me
 npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill -g
 npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-verification-skill -g
 ```
-
-`code-quality`는 프로젝트의 `.agents/skills/`를 먼저 확인하고, 없으면 `~/.agents/skills/`를 확인합니다.
 
 ### 권장 도구
 

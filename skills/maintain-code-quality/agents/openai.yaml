@@ -1,0 +1,6 @@
+interface:
+  display_name: "Maintain Code Quality"
+  short_description: "프로젝트의 코드 품질 스킬을 현재 코드와 스택에 맞게 갱신합니다."
+  default_prompt: "$maintain-code-quality로 이 저장소의 코드 품질 스킬을 점검하고 갱신해 줘."
+policy:
+  allow_implicit_invocation: false
