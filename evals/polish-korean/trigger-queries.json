@@ -1,0 +1,22 @@
+[
+  {"query": "너무 뭐랄까? 한국인이 보기 쉽게 쓴 문장이 아닌거같아 좀더 한자어체를 섞어서 좀 명료하게 적어봐", "should_trigger": true},
+  {"query": "그리고 readme.md 경어체로 작성해줘", "should_trigger": true},
+  {"query": "팀 구조도 머리말이 그냥 번역체 같은데 좀 한국인이 쓸법한 단어로 써줄래? 한국인들이 보고서 쓰는 방식으로", "should_trigger": true},
+  {"query": "설계 문서 그림 설명 이런거는 좀 paragraph보다는 list로 하는게 좋을듯", "should_trigger": true},
+  {"query": "음 그 agents.md에 따른 문서 작성 문체 요령 잘 따른거지?", "should_trigger": true},
+  {"query": "범례가 '사람이 정함', '갈림길', '에이전트가 하는 일' 이렇게 되어있는데 문체를 좀 더 개선할 수 있나?", "should_trigger": true},
+  {"query": "\"두 시장에서 같은 항목을 기록합니다\" 슬라이드 제목 말이 좀 어색한데 고쳐줘", "should_trigger": true},
+  {"query": "2개 선택 · 게시 일시와 담당자는 추가한 뒤 표에서 적어요 이거 툭던지듯이 쓰지말고 용어를 좀 포멀하게 해서 적어봐", "should_trigger": true},
+  {"query": "이 저장소 설치 방법 정리해서 docs/setup.md로 한국어 문서 하나 써줘", "should_trigger": true},
+  {"query": "방금 쓴 보고 문장이 잘 안 읽혀. 글 다듬어줘", "should_trigger": true},
+  {"query": "이 일본어 리뷰 조금 더 자연스러운 말투로 다듬어줘: 保湿力が高くて、とても良かったです。", "should_trigger": false},
+  {"query": "1번 뭔말인지 이해가 안감 전후 컨텍스트를 더 채워서 설명해줘", "should_trigger": false},
+  {"query": "다 한국어로 대답해줘 제발", "should_trigger": false},
+  {"query": "quick보다 더 좋은 스킬 이름 없나.. 짧은데 직관적인 약간의 은유가 있어도돼", "should_trigger": false},
+  {"query": "이 문장 영어로 번역해줘: 완료 조건을 먼저 승인받습니다.", "should_trigger": false},
+  {"query": "지금 변경사항 커밋해줘. 커밋 메시지는 한국어로", "should_trigger": false},
+  {"query": "오늘 세션 워크로그 작성해줘", "should_trigger": false},
+  {"query": "이 README 영어 문단 좀 더 자연스럽게 polish해줘: This tool help you to manage skills.", "should_trigger": false},
+  {"query": "인디케이터 애니메이션 좀 더 자연스럽게 다듬어줘", "should_trigger": false},
+  {"query": "바로가기에서 빼도 컬렉션과 북마크는 남아요. 이문구 삭제해줘", "should_trigger": false}
+]
