@@ -6,7 +6,6 @@ description: 워크로그를 써 달라거나 개발 세션을 로그 파일로 
 # write-worklog
 
 진행 중인 세션을 분석해 한국어 엔지니어링 워크로그를 `<worklog-dir>/YYYY-MM-DD.md`에 작성합니다.
-문서 골격, 섹션별 작성법, 품질 기준, 커밋 표기 형식은 모두 **`references/worklog-structure.md`에 있습니다. 작성하기 전에 반드시 참조합니다.**
 
 **출력 언어:** 워크로그는 **한국어**로 작성합니다. 기술 용어, 라이브러리·프레임워크 이름, 영어가 자연스러운 개념(hydration, stale closure, idempotency, optimistic, `onMutate`, thundering herd 등)은 영어로 유지하고 억지로 번역하지 않습니다. 구조 문서의 템플릿에 있는 섹션 제목은 정해진 출력 문구이므로 그대로 사용합니다.
 
@@ -74,7 +73,6 @@ bash <skill-dir>/scripts/worklog_context.sh ["<worklog-dir>"]
 
 ## 핵심 원칙
 
-- 품질 기준은 `references/worklog-structure.md`가 정합니다. 작성하기 전에 참조합니다.
 - **개념 설명에 가장 공을 들입니다.** 몇 주 뒤에도 준비 없이 바로 다시 이해할 수 있도록, 간결함보다 자세함을 우선합니다.
 - 추측을 사실처럼 쓰지 않습니다. 세션에서 확인하지 않은 내용은 생략하거나 "추정"이라고 표시합니다.
 - 워크로그는 한국어로 작성하고, 기술 용어, 라이브러리 이름, 영어가 자연스러운 개념은 영어로 유지합니다.

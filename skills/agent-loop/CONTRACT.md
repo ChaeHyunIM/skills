@@ -1,6 +1,6 @@
 # agent-loop 공유 규칙
 
-`to-tickets` · `implement-ticket` · `implement` · `verify` · `land`를 사용할 때 함께 지키는 규칙입니다. 시작할 때 이 문서를 읽고, 자세한 설명은 필요한 작업에서만 찾아봅니다.
+`to-tickets` · `implement-ticket` · `implement` · `verify` · `land`를 사용할 때 함께 지키는 규칙입니다. 시작할 때 이 문서를 읽고, 자세한 설명은 각 스킬이 가리키는 문서를 필요한 작업에서만 찾아봅니다.
 
 프로젝트별 설정과 실행 방법은 다음 위치에서 확인합니다.
 
@@ -59,13 +59,3 @@ PR 하나로 끝나는 작업은 `implement → land`, 티켓으로 나눠 관�
 사람에게 남기는 글은 한국어로, 옆자리 동료에게 설명하듯 씁니다. 누가 무엇을 해야 하는지 드러내고, 설명이 필요한 조건은 문장을 나눠 씁니다. 명령어·설정값·정확한 기술 이름은 유지합니다. 평범한 동작을 설명할 때는 평소 대화에서 쓰는 말을 고릅니다.
 
 진행 보고에는 확인한 사실, 남은 일, 필요한 결정만 짧게 적습니다. 작업용 체크리스트를 응답에 그대로 반복할 필요는 없습니다.
-
-## 작업별 자세한 설명
-
-- 트래커를 읽거나 고칠 때: [티켓 Status와 관계](references/tracker.md).
-- worktree를 준비하거나 커밋·실행 환경을 다룰 때: [작업 폴더와 실행 명령](references/workspace.md).
-- 구현·검증하고 PR을 준비할 때: [구현하고 PR 준비하기](references/implementation.md).
-- 완료 조건을 쓰거나 뜻을 확인할 때: [완료 조건 작성 기준](references/ticket-criteria.md).
-- 검증 결과를 기록하거나 재사용할 때: [검증과 기록 방법](references/verification.md).
-- 남은 검증이 있는 PR을 머지하거나 이슈 체크박스를 바꿀 때: [병합 전 완료 조건 확인](references/landing-criteria.md).
-- PR 본문을 쓰거나 고칠 때: [write-pr](../write-pr/SKILL.md).
