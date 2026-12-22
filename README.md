@@ -63,21 +63,21 @@ AGENTS.md                       이 저장소를 고치는 에이전트가 따�
 ## 설치
 
 ```bash
-npx skills add ChaeHyunIM/skills -g
+npx skills add ChaeHyunIM/skills
 ```
 
-갱신은 `npx skills update -g`로 합니다. 새로 생긴 스킬은 `npx skills add ChaeHyunIM/skills -g --skill <이름>` 으로 받습니다.
+갱신은 `npx skills update`로 합니다. 새로 생긴 스킬은 `npx skills add ChaeHyunIM/skills --skill <이름>`으로 받습니다.
 
 `--skill` 로 일부만 고를 때는 「작업 흐름」 묶음을 한 번에 받습니다. 하나라도 빠지면 남은 스킬의 링크가 깨집니다.
 
 ```bash
-npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement implement-ticket verify land write-pr teardown
+npx skills add ChaeHyunIM/skills --skill agent-loop to-tickets implement implement-ticket verify land write-pr teardown
 ```
 
 > [!WARNING]
-> `verify`는 Claude Code의 내장 `/verify`와 이름이 같습니다. `-g`로 설치하면 `/verify`를 입력했을 때 내장 스킬 대신 이 스킬이 실행됩니다.
+> `verify`는 Claude Code의 내장 `/verify`와 이름이 같습니다. 설치하면 `/verify`를 입력했을 때 내장 스킬 대신 이 스킬이 실행됩니다.
 >
-> 프로젝트의 `.claude/skills/verify`도 실행되지 않습니다. 계속 사용하려면 `verify-<앱 이름>`처럼 다른 이름으로 바꿉니다.
+> 프로젝트에 이미 `.claude/skills/verify`가 있으면 설치하기 전에 `verify-<앱 이름>`처럼 다른 이름으로 바꿉니다.
 
 ### 저장소별 첫 설정
 
@@ -110,9 +110,9 @@ npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement impl
 | `create-verification-skill`, `maintain-verification-skill` | `agent-loop` | 프로젝트 검증 스킬을 직접 작성해야 합니다 |
 
 ```bash
-npx skills add humanlayer/skills -g --skill show-me
-npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill -g
-npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-verification-skill -g
+npx skills add humanlayer/skills --skill show-me
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill
+npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-verification-skill
 ```
 
 ### 권장 도구

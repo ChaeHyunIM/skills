@@ -5,7 +5,7 @@
 ## 스킬 추가
 
 - 새 스킬은 `skills/<이름>/SKILL.md`로 만들고, README 「스킬」 표에 한 줄 더한다.
-- Claude Code에만 있는 기능(Workflow·Agent·Artifact, `claude -p`, 내장 슬래시 명령, hook·플러그인)에 기대는 스킬은 `claude/skills/<이름>/`에 둔다. `skills` CLI는 이 경로를 찾지 않으므로 README 설치 절에 `npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/<이름> -g -a claude-code --copy`를 더한다.
+- Claude Code에만 있는 기능(Workflow·Agent·Artifact, `claude -p`, 내장 슬래시 명령, hook·플러그인)에 기대는 스킬은 `claude/skills/<이름>/`에 둔다. `skills` CLI는 이 경로를 찾지 않으므로 README 설치 절에 `npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/<이름> -a claude-code --copy`를 더한다.
 - `.claude-plugin` manifest를 두지 않는다. `skills` CLI가 이 manifest를 모든 에이전트에 똑같이 읽는다.
 
 ## eval
