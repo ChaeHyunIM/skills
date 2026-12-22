@@ -74,6 +74,11 @@ npx skills add ChaeHyunIM/skills -g
 npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement implement-ticket verify land write-pr teardown
 ```
 
+> [!WARNING]
+> `verify`는 Claude Code의 내장 `/verify`와 이름이 같습니다. `-g`로 설치하면 `/verify`를 입력했을 때 내장 스킬 대신 이 스킬이 실행됩니다.
+>
+> 프로젝트의 `.claude/skills/verify`도 실행되지 않습니다. 계속 사용하려면 `verify-<앱 이름>`처럼 다른 이름으로 바꿉니다.
+
 ### 저장소별 첫 설정
 
 `implement` · `implement-ticket` · `land`는 대상 저장소의 `.agents/agent-loop/config`를 읽어 worktree를 준비합니다. 이 파일이 없으면 worktree를 만들지 않습니다.
