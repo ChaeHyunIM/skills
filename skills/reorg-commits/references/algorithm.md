@@ -1,69 +1,69 @@
-# Grouping Algorithm
+# 그룹 분류 절차
 
-## Phase 1: Change Extraction
+## 1단계: 변경 추출
 
-Collect per-file diffs for the entire commit range:
+전체 커밋 구간의 파일별 diff를 수집합니다.
 
 ```bash
 git diff --name-status <start>^..<end>
 git diff --stat <start>^..<end>
 ```
 
-Build a map: `{ filePath → changeType (A/M/D/R) }`.
+`{ filePath → changeType (A/M/D/R) }` 맵을 구성합니다.
 
-## Phase 2: Concern Classification
+## 2단계: 관심사 분류
 
-Classify each file into a concern using these heuristics (priority order):
+아래 기준으로 파일마다 관심사를 정합니다. 위에 있는 기준이 우선합니다.
 
-1. **Package/app boundary** — `apps/<name>/` or `packages/<name>/` is the primary grouping key in a monorepo.
-2. **Layer** — schema, API/route, service/logic, UI component, config, test, docs.
-3. **Feature signal** — files sharing a keyword or directory subtree (e.g., `auth/`, `payment/`, `upload/`).
-4. **Cross-cutting** — files that don't fit a single concern (shared types, utils, config). Group these as "chore" or attach to the dominant concern.
+1. **패키지·앱 경계**: 모노레포에서는 `apps/<name>/`이나 `packages/<name>/`이 첫 번째 분류 기준입니다.
+2. **레이어**: 스키마, API·라우트, 서비스·로직, UI 컴포넌트, 설정, 테스트, 문서로 구분합니다.
+3. **기능 신호**: 같은 키워드나 디렉터리 하위 트리를 공유하는 파일입니다 (예: `auth/`, `payment/`, `upload/`).
+4. **공통 파일**: 공유 타입, 유틸, 설정처럼 관심사 하나에 속하지 않는 파일입니다. "chore"로 묶거나 비중이 가장 큰 관심사에 포함합니다.
 
-### Decision Rules
+### 판단 규칙
 
-- If a file belongs to one app AND one feature → group by feature within that app.
-- If a file is in `packages/` and only consumed by one app in this range → attach to that app's group.
-- If a file is in `packages/` and consumed by multiple apps → separate "packages" commit.
-- Config files (turbo.json, tsconfig, package.json) → "chore" group unless tightly coupled to a feature.
+- 파일이 앱 하나와 기능 하나에 함께 속하면, 그 앱 안에서 기능별로 묶습니다.
+- `packages/`의 파일을 이 구간에서 앱 하나만 사용하면, 그 앱의 그룹에 포함합니다.
+- `packages/`의 파일을 여러 앱이 사용하면, 별도의 "packages" 커밋으로 분리합니다.
+- 설정 파일(turbo.json, tsconfig, package.json)은 "chore" 그룹에 포함합니다. 특정 기능과 밀접하게 연결된 설정은 예외입니다.
 
-## Phase 3: Group Merging
+## 3단계: 그룹 병합
 
-After classification, merge small groups:
+분류를 마친 뒤 작은 그룹을 병합합니다.
 
-- Groups with ≤2 files → merge into the most related larger group.
-- Target: 3-7 final groups for typical ranges. Fewer is better.
+- 파일이 2개 이하인 그룹은 가장 관련 있는 더 큰 그룹에 병합합니다.
+- 일반적인 구간에서는 최종 그룹 3~7개를 목표로 합니다. 적을수록 좋습니다.
 
-## Phase 4: Commit Ordering
+## 4단계: 커밋 순서
 
-Order groups by dependency (bottom-up):
+그룹을 의존 관계의 아래쪽부터 배치합니다.
 
-1. Schema / DB changes
-2. Shared packages
-3. Backend / API
-4. Frontend / UI
-5. Config / chore
+1. 스키마·DB 변경
+2. 공유 패키지
+3. 백엔드·API
+4. 프런트엔드·UI
+5. 설정·chore
 
-## Edge Cases
+## 예외 상황
 
-### Renamed Files
-`git diff --name-status` shows `R` with old->new path. Group by the NEW path.
+### 이름을 변경한 파일
+`git diff --name-status`는 이런 파일을 `R`과 이전 경로 -> 새 경로로 표시합니다. **새** 경로를 기준으로 묶습니다.
 
-### Deleted Files
-Group by the directory the file was in. If the entire directory is deleted, treat as a dedicated cleanup commit.
+### 삭제한 파일
+파일이 있던 디렉터리를 기준으로 묶습니다. 디렉터리 전체를 삭제했으면 별도의 정리 커밋으로 처리합니다.
 
-### Binary Files
-Include in the same group as surrounding code files. Note in the commit message.
+### 바이너리 파일
+주변 코드 파일과 같은 그룹에 포함하고, 커밋 메시지에 명시합니다.
 
-### Empty Groups
-Drop silently. Don't create empty commits.
+### 빈 그룹
+알리지 않고 제외합니다. 빈 커밋을 생성하지 않습니다.
 
-## Verification (Hard Gate)
+## 검증 (필수 통과)
 
-After all commits are created:
+커밋을 모두 생성한 뒤 실행합니다.
 
 ```bash
 git diff <new-HEAD> <original-end>
 ```
 
-MUST produce empty output. If not, the reorganization is broken. Abort and report the diff.
+출력이 반드시 비어 있어야 합니다. 비어 있지 않으면 재구성이 잘못된 것이므로 중단하고 diff를 보고합니다.

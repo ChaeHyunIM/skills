@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
-# Gather, in one shot, the runtime context needed to write a worklog:
-#   - today's date / target file path / file-exists (append vs create)
-#   - current session id, from whichever runtime variable is set
+# 워크로그 작성에 필요한 실행 정보를 한 번에 수집합니다.
+#   - 오늘 날짜 / 대상 파일 경로 / 파일 존재 여부 (append 또는 create)
+#   - 현재 세션 ID. 설정된 런타임 변수에서 가져옵니다.
 #     (CLAUDE_CODE_SESSION_ID, CODEX_THREAD_ID, CODEX_SESSION_ID)
-#   - recent commits in the current working dir (hash|isodate|author|subject)
+#   - 현재 작업 디렉터리의 최근 커밋 (hash|isodate|author|subject)
 #
-# If this is not a git repo (or git is missing), leave the commit section empty
-# and exit cleanly (spec: omit commits without erroring when there are none).
+# git 저장소가 아니거나 git이 없으면 커밋 섹션을 비우고 정상 종료합니다.
 #
-# Usage:  worklog_context.sh [worklog_dir] [commit_count]
-#   worklog_dir    default ~/worklog
-#   commit_count   number of recent commits to show (default 25)
+# 사용법: worklog_context.sh [worklog_dir] [commit_count]
+#   worklog_dir    기본값 ~/worklog
+#   commit_count   표시할 최근 커밋 수 (기본값 25)
 
 set -u
 

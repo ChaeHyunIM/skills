@@ -1,49 +1,46 @@
-# Worklog Structure · Quality Bar
+# 워크로그 구조와 품질 기준
 
-Always read this file before writing a worklog. The skeleton, per-section
-how-to, quality bar, and commit format are all here. The goal is **not a flat
-list of facts** but an **engineer's wiki page that re-onboards with zero
-warm-up weeks later**.
+워크로그를 작성하기 전에 항상 이 문서를 참조합니다. 문서 골격, 섹션별 작성법, 품질 기준, 커밋 표기 형식이 모두 여기에 있습니다.
+목표는 사실을 나열한 목록이 아니라, **몇 주 뒤에도 준비 없이 바로 다시 이해할 수 있는 엔지니어의 위키 문서**입니다.
 
-NOTE: these instructions are in English, but the worklog OUTPUT is in **Korean**.
-The Korean strings inside the templates and examples below (section headers like
-`배경`, `결정`, `구현`, `핵심 개념`, `디버깅`; the good/bad concept example;
-labels like `증상(Symptom)`) are literal output — emit them as shown. Keep
-technical terms and English-natural concepts in English.
+아래 템플릿과 예시에 있는 문구는 정해진 출력이므로 그대로 사용합니다. `배경`, `결정`, `구현`, `핵심 개념`, `디버깅` 같은 섹션 제목과 `증상(Symptom)` 같은 라벨이 해당합니다.
 
-## Table of contents
-1. [Output location & file rules](#1-output-location--file-rules)
-2. [Document skeleton](#2-document-skeleton)
-3. [Commit-reference format](#3-commit-reference-format)
-4. [Per-section how-to & quality bar](#4-per-section-how-to--quality-bar)
-   - [4.1 Decision](#41-decision--what-counts-as-a-decision-vs-a-side-comment)
-   - [4.2 Implementation](#42-implementation--what--why--embedded-concept)
-   - [4.3 Concept Explanation](#43-concept-explanation--the-most-important-section)
-   - [4.4 Debugging](#44-debugging--symptom--hypothesis--investigation--root-cause--fix)
-   - [4.5 Narrative](#45-narrative--wiring-sections-as-cause-and-effect)
-5. [Variations by session type](#5-variations-by-session-type)
-6. [Tone & language rules](#6-tone--language-rules)
+## 목차
+1. [저장 위치와 파일 규칙](#1-저장-위치와-파일-규칙)
+2. [문서 골격](#2-문서-골격)
+3. [커밋 참조 형식](#3-커밋-참조-형식)
+4. [섹션별 작성법과 품질 기준](#4-섹션별-작성법과-품질-기준)
+   - [4.1 결정](#41-결정-기록할-결정과-곁가지-언급의-구분)
+   - [4.2 구현](#42-구현-무엇을-왜-변경했고-어떤-개념이-담겼나)
+   - [4.3 개념 설명](#43-개념-설명-가장-중요한-섹션)
+   - [4.4 디버깅](#44-디버깅-증상--가설--조사--근본-원인--해결)
+   - [4.5 서사](#45-서사-섹션을-인과로-연결하기)
+5. [세션 유형별 구성](#5-세션-유형별-구성)
+6. [문체와 언어 규칙](#6-문체와-언어-규칙)
 
 ---
 
-## 1. Output location & file rules
+## 1. 저장 위치와 파일 규칙
 
-- Path: `<worklog-dir>/YYYY-MM-DD.md` (the directory chosen in SKILL.md, default `~/worklog`) — **one file per day**. Date comes from runtime (`worklog_context.sh`'s `DATE`).
-- The date is today's, from `worklog_context.sh`'s `DATE`.
-- Create the directory if it doesn't exist.
-- **MODE=create**: new file. One H1 day title at the top, then the session block below it.
-- **MODE=append**: a second session on the same day. Do not overwrite — **append** a `---` divider + the new session block at the very end. Do not re-emit the H1 day title.
-- Heading-level convention (fixed so append never breaks):
-  - `#` = the day (`# 2026-06-09 워크로그`) — once per file
-  - `##` = one session (`## 안드로이드 formSheet 스크롤 누수 수정`)
-  - `###` = a section within the session (배경 / 결정 / 구현 / 개념 / 디버깅 / 검증 / 메모)
-  - `####` = an item within a section (an individual concept, an individual bug)
+- 경로는 `<worklog-dir>/YYYY-MM-DD.md`입니다. 디렉터리는 SKILL.md에서 정한 것을 사용하며, 기본값은 `~/worklog`입니다.
+- **하루에 파일 하나**를 사용합니다.
+- 날짜는 오늘 날짜이며, `worklog_context.sh`가 출력한 `DATE`를 사용합니다.
+- 디렉터리가 없으면 생성합니다.
+- **MODE=create**: 새 파일입니다. 맨 위에 H1 날짜 제목 하나를 작성하고, 그 아래에 세션 블록을 작성합니다.
+- **MODE=append**: 같은 날의 두 번째 이후 세션입니다. 덮어쓰지 않고, 파일 맨 끝에 `---` 구분선과 새 세션 블록을 **추가**합니다. H1 날짜 제목은 다시 출력하지 않습니다.
+- 제목 단계는 아래와 같이 고정합니다. 그래야 세션을 추가해도 구조가 깨지지 않습니다.
+  - `#` = 하루 (`# 2026-06-09 워크로그`). 파일마다 한 번만 사용합니다.
+  - `##` = 세션 하나 (`## 안드로이드 formSheet 스크롤 누수 수정`)
+  - `###` = 세션 안의 섹션 (배경 / 결정 / 구현 / 개념 / 디버깅 / 검증 / 메모)
+  - `####` = 섹션 안의 항목 (개별 개념, 개별 버그)
 
-## 2. Document skeleton
+## 2. 문서 골격
 
-The skeleton of one session block. Numbers and titles are **illustrative only** —
-drop sections the session lacks entirely (no empty sections), reorder them, or
-rename them (as in §5). Renumber the remaining sections from 1 (no gaps).
+세션 블록 하나의 골격입니다. 번호와 제목은 **예시일 뿐**이므로 세션에 맞게 조정합니다.
+
+- 세션에 해당 내용이 전혀 없는 섹션은 제외합니다. 빈 섹션을 남기지 않습니다.
+- 섹션의 순서나 이름은 §5처럼 변경할 수 있습니다.
+- 남은 섹션은 1부터 빈 번호 없이 다시 매깁니다.
 
 ```markdown
 ## <세션 제목 — 한 줄로 무엇을 했는지>
@@ -77,41 +74,41 @@ rename them (as in §5). Renumber the remaining sections from 1 (no gaps).
 <커밋에서 뺀 것, 보류한 것, 후속 과제.>
 ```
 
-The title, summary blockquote, and 배경 are **the narrative's starting point**.
-Plant "where this started from" first so the later sections read as cause-and-effect.
+제목, 요약 blockquote, 배경은 **서사의 출발점**입니다.
+"이 일이 어디서 시작됐는지"를 먼저 밝혀야 뒤의 섹션이 인과로 이어집니다.
 
-**세션 ID** — always include it in the meta line, from `worklog_context.sh`'s
-`SESSION_ID` output (it reads the runtime's session variable). If it is
-`unknown`, omit the `· **세션 ID:** ...` segment rather than writing a
-placeholder — never fabricate one.
+**세션 ID**는 항상 메타 줄에 포함합니다. 값은 `worklog_context.sh`가 출력한 `SESSION_ID`이며, 스크립트가 런타임의 세션 변수에서 가져옵니다. 값이 `unknown`이면 자리표시자를 쓰지 않고 `· **세션 ID:** ...` 부분을 생략합니다. 세션 ID를 지어내지 않습니다.
 
-## 3. Commit-reference format
+## 3. 커밋 참조 형식
 
-- At runtime, `worklog_context.sh` gives recent commits as `hash|date|author|subject`.
-- Pick only commits **actually produced by this session** (matching its topic/time). Do not cite pre-session or unrelated commits.
-- Put a one-line meta line **directly under** the header of any section that produced code changes (implementation/decision/debugging):
+- 실행 시 `worklog_context.sh`가 최근 커밋을 `hash|date|author|subject` 형식으로 출력합니다.
+- **이 세션이 실제로 생성한** 커밋만 주제와 시각을 대조해 고릅니다. 세션 이전의 커밋이나 무관한 커밋은 인용하지 않습니다.
+- 코드를 변경한 섹션(구현·결정·디버깅)에는 제목 **바로 아래**에 메타 줄 하나를 작성합니다.
 
   > 📌 커밋 참조: `a1b2c3d` — refactor(mobile): 저장 폴더 시트를 탭 즉시저장으로... (2026-06-08 19:30)
 
-- Multiple commits in one section → list them in ascending time order.
-- 7-char short hash. The message may be trimmed if long, but keep type·scope.
-- **Not a git repo**, or a pure-exploration session (zero commits) → **silently omit** this line. Do not write filler like "no commits".
-- To add file count / churn (`(7 files, +114/−68)`), confirm with `git show --stat <hash>` and append it after the message. Optional.
+- 한 섹션에 커밋이 여러 개이면 시간 오름차순으로 나열합니다.
+- 해시는 7자리로 줄여 표기합니다. 메시지가 길면 줄일 수 있지만 type·scope는 유지합니다.
+- **git 저장소가 아니거나** 커밋이 없는 순수 탐색 세션이면 이 줄을 **별도 언급 없이 생략**합니다. "커밋 없음" 같은 채움 문구를 쓰지 않습니다.
+- 파일 수와 변경량(`(7 files, +114/−68)`)은 선택 사항입니다. 추가할 때는 `git show --stat <hash>`로 확인한 뒤 메시지 뒤에 표기합니다.
 
-## 4. Per-section how-to & quality bar
+## 4. 섹션별 작성법과 품질 기준
 
-### 4.1 Decision — what counts as a "decision" vs a "side comment"
+### 4.1 결정: 기록할 결정과 곁가지 언급의 구분
 
-Signals of a decision worth recording:
-- Multiple options were genuinely weighed (A vs B, with adopt/reject rationale)
-- A non-obvious or counter-intuitive choice — one that later prompts "why this way?"
-- A point where the user changed or locked direction ("let's do this", "drop that")
-- A branch with a trade-off (performance vs simplicity, additive vs shape-change, etc.)
+다음 중 하나에 해당하면 기록할 결정입니다.
+- 여러 선택지를 실제로 비교했습니다 (A와 B, 채택·기각 근거 포함).
+- 자명하지 않거나 직관과 다른 선택이어서, 나중에 "왜 이렇게 했지?"라는 질문이 나올 만합니다.
+- 사용자가 방향을 바꾸거나 확정했습니다 ("이걸로 하자", "그건 빼자").
+- 트레이드오프가 있는 갈림길입니다 (성능과 단순함, 필드 추가와 구조 변경 등).
 
-Side comments to **drop**: an idea mentioned once and never used, trivial naming,
-a fleeting guess reversed on the next line, the mechanical steps of tool use.
+다음과 같은 곁가지 언급은 **제외합니다**.
+- 한 번 언급하고 사용하지 않은 아이디어
+- 사소한 이름 짓기
+- 바로 다음 줄에서 뒤집힌 추측
+- 도구를 사용한 기계적인 단계
 
-Put trade-offs in a table. Mark the adopted one with **(채택)** and put its rationale in the same row.
+트레이드오프는 표로 정리합니다. 채택한 선택지에는 **(채택)** 표시를 하고, 근거를 같은 행에 기재합니다.
 
 ```markdown
 | 선택지 | 장점 | 단점 | 판정 |
@@ -120,14 +117,14 @@ Put trade-offs in a table. Mark the adopted one with **(채택)** and put its ra
 | 서버 FFmpeg | 정본·백필 가능 | 서버 비용 | **(채택)** 썸네일 스푸핑 차단이 결정타 |
 ```
 
-### 4.2 Implementation — what / why / embedded concept
+### 4.2 구현: 무엇을 왜 변경했고 어떤 개념이 담겼나
 
-Each implementation carries three things:
-1. **What** it did — a change summary (a table if there are several)
-2. **Why this way** — the reason this was chosen over alternatives (rationale)
-3. The **concept embedded** in the code — if a non-trivial pattern shows up, what it is and why it matters, expanded in §4.3
+구현마다 세 가지를 기록합니다.
+1. **무엇을** 했는지: 변경 요약입니다. 여러 개이면 표로 정리합니다.
+2. **왜 이렇게** 했는지: 다른 방법 대신 이 방법을 선택한 근거입니다.
+3. 코드에 **담긴 개념**: 자명하지 않은 패턴이 있으면 그것이 무엇이고 왜 중요한지를 밝히고, §4.3에서 자세히 설명합니다.
 
-If the change spans several files/items, lead with a table so the whole picture lands first:
+변경이 여러 파일이나 항목에 걸치면 표를 먼저 제시해 전체 그림부터 보여줍니다.
 
 ```markdown
 | # | 변경 | 효과 |
@@ -136,7 +133,7 @@ If the change spans several files/items, lead with a table so the whole picture 
 | 2 | 멤버십 훅에 optimistic + 롤백 | 탭 즉시 반영, 실패 시 되돌림 |
 ```
 
-Quote the key code, but with **inline comments on what/why each line does**:
+핵심 코드를 인용하고, **각 줄이 무엇을 왜 하는지 인라인 주석**으로 설명합니다.
 
 ```ts
 onMutate: async ({ collectionId, add, remove }, { client }) => {
@@ -145,40 +142,36 @@ onMutate: async ({ collectionId, add, remove }, { client }) => {
 },
 ```
 
-Close with a per-file change table (`| 파일 | 변경 |`) so "what got touched" is visible at a glance.
+마지막에 파일별 변경 표(`| 파일 | 변경 |`)를 넣어 어디를 변경했는지 한눈에 보이게 합니다.
 
-### 4.3 Concept Explanation — the most important section
+### 4.3 개념 설명: 가장 중요한 섹션
 
-**Long-term value comes from here. Lean detailed over terse.** Not a wiki-style
-definition — write as if **re-explaining to yourself after forgetting everything**.
+**워크로그의 장기적인 가치는 이 섹션에서 나옵니다. 간결함보다 자세함을 우선합니다.** 위키식 정의가 아니라, **모두 잊어버린 자신에게 다시 설명하듯** 작성합니다.
 
-Recipe (in this order):
-1. **Plain language first** — one sentence for the intuition, then layer in technical precision.
-2. **Ground it in what was built this session** — no abstract definitions. Tie it to real code: "이 앱의 `/share` 라우트가 이 방식", "우리 `onSettled`의 `=== 1` 가드가 이거".
-3. **Why it exists** — the problem this concept solves; what breaks without it.
-4. **Gotcha / misconception** — explicitly call out the trap or confusion actually hit this session. This is the heart of the recall value.
+다음 순서로 작성합니다.
+1. **쉬운 말로 시작합니다.** 직관을 한 문장으로 전달한 뒤 기술적으로 정확한 설명을 더합니다.
+2. **이번 세션에서 만든 것에 연결합니다.** 추상적인 정의로 끝내지 않고 실제 코드와 묶습니다. 예: "이 앱의 `/share` 라우트가 이 방식", "우리 `onSettled`의 `=== 1` 가드가 이거".
+3. **존재 이유를 설명합니다.** 이 개념이 해결하는 문제와, 없으면 무엇이 깨지는지를 기록합니다.
+4. **함정과 오해를 명시합니다.** 이번 세션에서 실제로 겪은 함정이나 혼동을 기록합니다. 나중에 다시 떠올릴 때 가장 도움이 되는 부분입니다.
 
-Quality contrast:
+품질 비교:
 
-> ❌ Weak (wiki-style):
+> ❌ 약함 (위키식):
 > "`cancelQueries`는 진행 중인 쿼리를 취소하는 React Query 메서드다."
 
-> ✅ Strong (recall-optimized):
+> ✅ 강함 (회상 최적화):
 > **`cancelQueries`의 역할** — optimistic update를 캐시에 박기 직전, 같은
 > 키로 날아가던 refetch를 취소한다. 안 하면: 방금 그린 낙관적 체크 위로
 > **늦게 도착한 서버 응답이 옛 값을 덮어써** 체크가 깜빡인다. 그래서
 > `onMutate` 안에서 `setQueryData` **직전에 반드시** 부른다. 이번에 연속 탭
 > 깜빡임을 디버깅하다 이 순서가 곧 계약임을 확인했다.
 
-If there are several concepts, split them under `#### 4.x <concept name>`. If an
-external source (blog/doc) was the basis, leave the link (`> 참고: https://...`).
-Scope each concept **to the session context** — don't cover every facet, only the
-facet this session touched, but deeply.
+개념이 여러 개이면 `#### 4.x <개념 이름>`으로 구분합니다. 외부 자료(블로그·문서)를 근거로 삼았으면 링크를 남깁니다 (`> 참고: https://...`).
+각 개념은 **이번 세션의 맥락으로 범위를 한정합니다.** 모든 측면을 다루지 않고, 이번 세션에서 다룬 측면만 깊게 설명합니다.
 
-### 4.4 Debugging — symptom → hypothesis → investigation → root cause → fix
+### 4.4 디버깅: 증상 → 가설 → 조사 → 근본 원인 → 해결
 
-If there was a bug, use this fixed 5-step structure. The **reasoning path** from
-surface symptom to root cause must survive so the next one of this kind is fast to spot.
+버그가 있었으면 아래의 고정된 5단계 구조를 사용합니다. 표면 증상에서 근본 원인까지의 **추론 경로**를 남겨야 다음에 같은 종류의 버그를 빨리 알아볼 수 있습니다.
 
 ```markdown
 ### N. 디버깅 — <버그 한 줄 요약>
@@ -192,34 +185,32 @@ surface symptom to root cause must survive so the next one of this kind is fast 
 **해결(Fix)** — <어떻게 고쳤나. 왜 이 픽스가 맞나.>
 ```
 
-- Record the **ruled-out hypotheses** too — "X는 아니었다(30일 0건 확인)" saves the next investigation's time.
-- Put the decisive clue (a log line, a pattern) into a code block verbatim.
-- If the cause differed from the first diagnosis (a reversal), that fact is itself worth recording → a correction blockquote near the top.
+- **배제한 가설**도 기록합니다. "X는 아니었다(30일 0건 확인)"라는 기록이 다음 조사 시간을 줄입니다.
+- 결정적 단서(로그 한 줄, 패턴)는 원문 그대로 코드 블록에 넣습니다.
+- 실제 원인이 첫 진단과 달랐다면 그 사실도 기록할 가치가 있습니다. 섹션 위쪽에 정정 blockquote를 추가합니다.
 
-### 4.5 Narrative — wiring sections as cause-and-effect
+### 4.5 서사: 섹션을 인과로 연결하기
 
-Make the flow visible, not a flat list. Surface how the elements actually
-connected across the session with connective sentences between sections:
+단순한 나열이 아니라 흐름이 보이게 작성합니다. 섹션 사이에 연결 문장을 넣어, 각 요소가 세션 안에서 실제로 어떻게 이어졌는지 드러냅니다.
 
 > "서버 실패(b)를 배제하자 남은 건 UX 함정(a)뿐이었고(→ 디버깅), 이게 §3의
 > 탭 즉시저장 결정으로 이어졌다. 그 구현이 연속 탭 깜빡임을 드러냈고(→ 디버깅
 > 2), 고치는 과정에서 concurrent optimistic 개념(→ §4.3)이 분명해졌다."
 
-Typical chain: **decision → implementation → (revealed) bug → fix → concept
-clarified**. Open with 배경, close with 메모 / 남은 것.
+일반적인 흐름은 **결정 → 구현 → (드러난) 버그 → 해결 → 개념 정리**입니다. 배경으로 시작하고 메모 / 남은 것으로 끝냅니다.
 
-## 5. Variations by session type
+## 5. 세션 유형별 구성
 
-- **Implementation-focused (no bug)**: 배경 → 결정 → 구현 → 개념 → 검증 → 메모. Omit the debugging section.
-- **Debugging-focused (little new implementation)**: 배경 → 디버깅(증상→…→해결) → 개념(버그가 가르쳐준 것) → 메모. Keep the implementation section to just the fix.
-- **Mixed**: the full §2 skeleton. Weave decision↔implementation↔bug with narrative.
-- **Pure exploration (zero commits)**: decision/concept-heavy, omit commit refs, replace "구현" with "조사 결과".
+- **구현 중심 (버그 없음)**: 배경 → 결정 → 구현 → 개념 → 검증 → 메모. 디버깅 섹션은 생략합니다.
+- **디버깅 중심 (새 구현이 적음)**: 배경 → 디버깅(증상→…→해결) → 개념(버그가 가르쳐준 것) → 메모. 구현 섹션에는 수정한 내용만 기록합니다.
+- **혼합**: §2의 전체 골격을 사용합니다. 결정↔구현↔버그를 서사로 엮습니다.
+- **순수 탐색 (커밋 없음)**: 결정과 개념의 비중을 높입니다. 커밋 참조는 생략하고 "구현"을 "조사 결과"로 바꿉니다.
 
-## 6. Tone & language rules
+## 6. 문체와 언어 규칙
 
-- **Language: Korean.** But keep technical terms, library/framework names, and English-natural concepts in English (hydration, stale closure, idempotency, optimistic, onMutate, thundering herd, etc.). No forced translation.
-- Tone: technical but readable — an engineer's internal wiki, not a dry log dump.
-- Headers carry meaning ("배경 — 왜 손댔나" yes, "섹션 2" no).
-- Use tables liberally (option comparison, verdicts, per-file changes, final summaries).
-- Inline code comments are **WHY**-oriented (don't restate the what that identifiers already say).
-- Do not state speculation as fact. If the session never confirmed it, omit it or mark it "추정".
+- **한국어로 작성합니다.** 기술 용어, 라이브러리·프레임워크 이름, 영어가 자연스러운 개념(hydration, stale closure, idempotency, optimistic, onMutate, thundering herd 등)은 영어로 유지합니다. 억지로 번역하지 않습니다.
+- 기술적이면서도 읽기 쉽게 작성합니다. 건조한 로그 덤프가 아니라 엔지니어의 내부 위키입니다.
+- 제목에 의미를 담습니다 ("배경 — 왜 손댔나"는 좋고, "섹션 2"는 좋지 않습니다).
+- 표를 적극적으로 사용합니다 (선택지 비교, 판정, 파일별 변경, 최종 요약).
+- 인라인 코드 주석은 **이유** 중심으로 작성합니다. 식별자가 이미 말하는 내용을 반복하지 않습니다.
+- 추측을 사실처럼 쓰지 않습니다. 세션에서 확인하지 않은 내용은 생략하거나 "추정"이라고 표시합니다.

@@ -1,102 +1,80 @@
 ---
 name: write-worklog
-description: Use when the user asks to write a worklog or record the dev session in a log file (워크로그, 세션 정리, 작업 기록). Not for a session summary answered in chat.
+description: 워크로그를 써 달라거나 개발 세션을 로그 파일로 남겨 달라고 할 때 사용한다 (워크로그, 세션 정리, 작업 기록). 채팅으로 답하는 세션 요약에는 쓰지 않는다.
 ---
 
-# Write Worklog
+# write-worklog
 
-Analyze the session in progress and write a Korean engineering work log to
-`<worklog-dir>/YYYY-MM-DD.md`. The skeleton, per-section how-to, quality
-bar, and commit format all live in **`references/worklog-structure.md` — read
-it before writing.**
+진행 중인 세션을 분석해 한국어 엔지니어링 워크로그를 `<worklog-dir>/YYYY-MM-DD.md`에 작성합니다.
+문서 골격, 섹션별 작성법, 품질 기준, 커밋 표기 형식은 모두 **`references/worklog-structure.md`에 있습니다. 작성하기 전에 반드시 참조합니다.**
 
-**Output language:** these SKILL instructions are in English, but the work log
-you produce is written in **Korean**. Technical terms, library/framework names,
-and concepts that read naturally in English stay in English (hydration, stale
-closure, idempotency, optimistic, `onMutate`, thundering herd, etc.) — do not
-force-translate them. The Korean section headers shown in the structure
-reference's templates are literal output strings: emit them as-is.
+**출력 언어:** 워크로그는 **한국어**로 작성합니다. 기술 용어, 라이브러리·프레임워크 이름, 영어가 자연스러운 개념(hydration, stale closure, idempotency, optimistic, `onMutate`, thundering herd 등)은 영어로 유지하고 억지로 번역하지 않습니다. 구조 문서의 템플릿에 있는 섹션 제목은 정해진 출력 문구이므로 그대로 사용합니다.
 
-**Input:** the session in progress. Analyze your **own context directly** — no
-parsing step.
+**입력:** 진행 중인 세션입니다. 별도의 파싱 단계 없이 **자신의 컨텍스트를 직접** 분석합니다.
 
-**Paths:** `<skill-dir>` below is the directory that holds this SKILL.md.
-Substitute its real path — the script is not in the working directory.
+**경로:** 아래의 `<skill-dir>`은 이 SKILL.md가 있는 디렉터리입니다. 스크립트가 작업 디렉터리에 없으므로 실제 경로로 바꿔 사용합니다.
 
-**Worklog directory:** use the directory the user names in the request or in
-their instructions (`CLAUDE.md`, `AGENTS.md`). Otherwise use the default,
-`~/worklog`. When the default directory does not exist yet, tell the user where the
-file was written and that a path in their instructions changes the location.
+**워크로그 디렉터리:** 사용자가 요청이나 지침(`CLAUDE.md`, `AGENTS.md`)에서 지정한 디렉터리를 사용합니다. 지정하지 않았으면 기본값 `~/worklog`를 사용합니다. 기본 디렉터리가 아직 없었다면 파일을 저장한 위치와, 지침에 경로를 기재하면 위치가 바뀐다는 점을 사용자에게 알립니다.
 
-## Workflow
+## 순서
 
-### 1. Gather runtime context
-Run from the repo root (current working dir):
+### 1. 실행 정보 수집
+
+저장소 루트(현재 작업 디렉터리)에서 실행합니다.
+
 ```bash
 bash <skill-dir>/scripts/worklog_context.sh ["<worklog-dir>"]
 ```
-Read `DATE`, `TARGET` (file path), `MODE` (create/append), `SESSION_ID`, and the
-recent-commit list (`hash|date|author|subject`) from the output. `SESSION_ID`
-comes from the runtime's session variable and is `unknown` when the runtime
-does not expose one (then omit the session-id segment). If this is not a git
-repo, the commit section comes back empty — proceed without commit refs.
 
-### 2. Load the structure & quality bar
-**Read `references/worklog-structure.md`.** The output-location rules, document
-skeleton, commit-reference format, and per-section how-to + quality bar
-(decision / implementation / concept / debugging / narrative) all live there.
+출력에서 다음을 확인합니다.
 
-### 3. Analyze the session — extract 5 elements
-Sweep the session and keep only what carries meaning (not every line is
-material):
-- **Decisions**: branches where options were actually weighed, or where the user
-  changed or locked a direction. Drop side comments and throwaway guesses.
-- **Implementations**: code/config/queries/architecture that actually changed —
-  what, why, and any concept embedded in it.
-- **Concepts**: non-trivial concepts that appeared (a library, pattern, protocol,
-  algorithm) — candidates to explain for recall. **The section to invest the
-  most in.**
-- **Debugging**: if there was a bug — symptom → hypothesis → investigation
-  (including ruled-out paths) → root cause → fix.
-- **Narrative**: how the above causally connected across the session.
+- `DATE`
+- `TARGET` (파일 경로)
+- `MODE` (create 또는 append)
+- `SESSION_ID`
+- 최근 커밋 목록 (`hash|date|author|subject`)
 
-Match the session type (implementation-focused / debugging-focused / mixed /
-pure exploration) and drop sections that don't apply.
+`SESSION_ID`는 런타임의 세션 변수에서 가져옵니다. 런타임이 제공하지 않으면 `unknown`이며, 이때는 세션 ID 부분을 생략합니다. git 저장소가 아니면 커밋 목록이 비어 있으므로 커밋 참조 없이 진행합니다.
 
-### 4. Map commits
-From step 1's commit list, pick only the commits **this session actually
-produced** (match by subject/topic and time) and cite them under the relevant
-section (implementation/decision/debugging) headers with a `📌 커밋 참조:` line.
-Format is structure doc §3. Do not cite unrelated or pre-session commits.
+### 2. 구조와 품질 기준 확인
 
-### 5. Write / append
-- **MODE=create**: create the `TARGET` directory if missing, then write the H1
-  day title + the session block.
-- **MODE=append**: do **not** read the whole existing file and write it back —
-  on a file that has grown to hundreds of lines, re-emitting all of it inside
-  one file-write call takes minutes with no visible progress, reads as a
-  hung/broken skill, and invites the user to interrupt before it ever finishes.
-  Instead, do a **true append that never touches existing bytes**:
-  1. Write the new session block ONLY, starting at its `##` heading, to a
-     scratch file outside the repo — the session scratchpad if the runtime
-     gives one, otherwise a `mktemp -d` directory.
-  2. Run:
+**`references/worklog-structure.md`를 참조합니다.** 저장 위치 규칙, 문서 골격, 커밋 참조 형식, 섹션별(결정·구현·개념·디버깅·서사) 작성법과 품질 기준이 모두 그 문서에 있습니다.
+
+### 3. 세션 분석: 5가지 요소 추출
+
+세션 전체를 훑고 의미 있는 내용만 남깁니다. 모든 대화가 재료가 되지는 않습니다.
+
+- **결정**: 선택지를 실제로 비교한 갈림길이나, 사용자가 방향을 바꾸거나 확정한 지점입니다. 곁가지 언급과 지나가는 추측은 제외합니다.
+- **구현**: 실제로 변경한 코드·설정·쿼리·아키텍처입니다. 무엇을 왜 변경했는지와 그 안에 담긴 개념을 포함합니다.
+- **개념**: 세션에 등장한 자명하지 않은 개념(라이브러리, 패턴, 프로토콜, 알고리즘)입니다. 나중에 떠올릴 수 있게 설명할 후보이며, **가장 공들여야 하는 섹션입니다.**
+- **디버깅**: 버그가 있었다면 증상 → 가설 → 조사(배제한 경로 포함) → 근본 원인 → 해결을 정리합니다.
+- **서사**: 위 요소가 세션 안에서 어떤 인과로 이어졌는지입니다.
+
+세션 유형(구현 중심, 디버깅 중심, 혼합, 순수 탐색)에 맞추고, 해당하지 않는 섹션은 제외합니다.
+
+### 4. 커밋 연결
+
+1단계의 커밋 목록에서 **이 세션이 실제로 생성한** 커밋만 고릅니다. 제목·주제와 시각을 대조해 판단합니다. 고른 커밋은 관련 섹션(구현·결정·디버깅) 제목 아래에 `📌 커밋 참조:` 줄로 표기합니다. 형식은 구조 문서 §3을 따릅니다. 무관한 커밋이나 세션 이전의 커밋은 인용하지 않습니다.
+
+### 5. 작성 또는 추가
+
+- **MODE=create**: `TARGET`의 디렉터리가 없으면 생성하고, H1 날짜 제목과 세션 블록을 작성합니다.
+- **MODE=append**: 기존 파일 전체를 가져와 다시 쓰지 **않습니다**. 수백 줄로 늘어난 파일을 쓰기 호출 한 번으로 다시 출력하면 진행 표시 없이 몇 분이 걸립니다. 그러면 스킬이 멈춘 것처럼 보여 사용자가 끝나기 전에 중단하기 쉽습니다. 대신 **기존 바이트를 건드리지 않고 끝에 추가합니다.**
+  1. `##` 제목으로 시작하는 새 세션 블록만 저장소 밖의 임시 파일에 작성합니다. 런타임이 세션 scratchpad를 제공하면 그곳을, 아니면 `mktemp -d` 디렉터리를 사용합니다.
+  2. 다음을 실행합니다.
      ```bash
      { printf '\n\n---\n\n'; cat <scratch-file>; } >> <TARGET>
      ```
-  This is O(new content) regardless of how large the day's file already is.
-  Do not re-emit the existing H1 (`#`); do not alter a single character of the
-  existing sessions — the scratch file must contain only the new block.
 
-### 6. Report
-Tell the user the saved path and, in a line or two, which session/sections it
-captured.
+  이 방식의 비용은 그날 파일의 크기와 관계없이 새 내용의 양에만 비례합니다. 기존 H1(`#`)을 다시 출력하지 않고, 기존 세션은 한 글자도 변경하지 않습니다. 임시 파일에는 새 블록만 있어야 합니다.
 
-## Core principles
-- The quality bar is owned by `references/worklog-structure.md`. Read it before writing.
-- **Invest the most in concept explanations** — lean detailed over terse, so they
-  re-onboard with zero warm-up weeks later.
-- Do not state speculation as fact. If the session never confirmed it, omit it or
-  mark it "추정" (presumed).
-- Write the work log in Korean; keep technical terms, library names, and
-  English-natural concepts in English.
+### 6. 보고
+
+저장한 경로와, 어떤 세션·섹션을 기록했는지를 한두 줄로 사용자에게 알립니다.
+
+## 핵심 원칙
+
+- 품질 기준은 `references/worklog-structure.md`가 정합니다. 작성하기 전에 참조합니다.
+- **개념 설명에 가장 공을 들입니다.** 몇 주 뒤에도 준비 없이 바로 다시 이해할 수 있도록, 간결함보다 자세함을 우선합니다.
+- 추측을 사실처럼 쓰지 않습니다. 세션에서 확인하지 않은 내용은 생략하거나 "추정"이라고 표시합니다.
+- 워크로그는 한국어로 작성하고, 기술 용어, 라이브러리 이름, 영어가 자연스러운 개념은 영어로 유지합니다.

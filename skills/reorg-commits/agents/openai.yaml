@@ -1,4 +1,4 @@
 interface:
   display_name: "Reorg Commits"
-  short_description: "Regroup a linear commit range by concern"
-  default_prompt: "Use $reorg-commits to reorganize a linear commit range."
+  short_description: "지정한 구간의 커밋을 관심사별로 다시 묶습니다."
+  default_prompt: "$reorg-commits로 지정한 구간의 커밋을 재구성해 줘."
