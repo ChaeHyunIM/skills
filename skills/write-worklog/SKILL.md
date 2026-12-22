@@ -25,7 +25,8 @@ Substitute its real path — the script is not in the working directory.
 
 **Worklog directory:** use the directory the user names in the request or in
 their instructions (`CLAUDE.md`, `AGENTS.md`). Otherwise use the default,
-`~/Desktop/worklog`.
+`~/worklog`. When the default directory does not exist yet, tell the user where the
+file was written and that a path in their instructions changes the location.
 
 ## Workflow
 

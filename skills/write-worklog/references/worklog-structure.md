@@ -28,7 +28,7 @@ technical terms and English-natural concepts in English.
 
 ## 1. Output location & file rules
 
-- Path: `<worklog-dir>/YYYY-MM-DD.md` (the directory chosen in SKILL.md, default `~/Desktop/worklog`) — **one file per day**. Date comes from runtime (`worklog_context.sh`'s `DATE`).
+- Path: `<worklog-dir>/YYYY-MM-DD.md` (the directory chosen in SKILL.md, default `~/worklog`) — **one file per day**. Date comes from runtime (`worklog_context.sh`'s `DATE`).
 - The date is today's, from `worklog_context.sh`'s `DATE`.
 - Create the directory if it doesn't exist.
 - **MODE=create**: new file. One H1 day title at the top, then the session block below it.

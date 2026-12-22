@@ -9,12 +9,12 @@
 # and exit cleanly (spec: omit commits without erroring when there are none).
 #
 # Usage:  worklog_context.sh [worklog_dir] [commit_count]
-#   worklog_dir    default ~/Desktop/worklog
+#   worklog_dir    default ~/worklog
 #   commit_count   number of recent commits to show (default 25)
 
 set -u
 
-WORKLOG_DIR="${1:-$HOME/Desktop/worklog}"
+WORKLOG_DIR="${1:-$HOME/worklog}"
 case "$WORKLOG_DIR" in
   "~" | "~/"*) WORKLOG_DIR="$HOME${WORKLOG_DIR#\~}" ;;
 esac

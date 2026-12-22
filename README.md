@@ -42,7 +42,7 @@ Claude Code · Codex 등 코딩 에이전트에서 사용하는 스킬입니다.
 | `explain` | 직전 답변에서 이해하지 못한 부분을 빠진 맥락을 채워 다시 설명합니다 |
 | `reorg-commits` | 지정한 구간의 커밋을 관심사별로 재구성해 새 브랜치에 만듭니다. 최종 코드는 바뀌지 않습니다 |
 | `polish-korean` | 한국어 글을 문체 기준에 맞춰 쓰거나 다듬고, 내보내기 전에 대조합니다 |
-| `write-worklog` | 개발 세션을 워크로그 파일로 남깁니다. 기본 위치는 `~/Desktop/worklog`이며, 요청이나 사용자 지침에서 바꿀 수 있습니다 |
+| `write-worklog` | 개발 세션을 워크로그 파일로 남깁니다. 기본 위치는 `~/worklog`이며, [원하는 위치로 바꿀 수 있습니다](#워크로그-위치) |
 | `sweep-mac` | Mac 디스크에서 지워도 되는 것을 찾아 승인받고 지웁니다 |
 
 ## 구조
@@ -82,6 +82,16 @@ npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement impl
 2. `INSTALL_CMD`에 의존성 설치 명령을 기재합니다. 설치가 필요 없으면 비웁니다.
 3. `COPY_FROM_MAIN`에 메인 체크아웃에서 복사할 생성 파일을 지정합니다. 없으면 비웁니다.
 4. `.gitignore`에 `.agents/worktrees/`를 추가합니다.
+
+### 워크로그 위치
+
+`write-worklog`는 워크로그를 `~/worklog`에 저장합니다. 다른 위치를 쓰려면 사용자 지침(`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` 등)에 원하는 경로를 기재합니다.
+
+```markdown
+워크로그는 `~/Documents/worklog`에 저장한다.
+```
+
+한 번만 다른 위치에 저장하려면 요청할 때 경로를 함께 지정합니다.
 
 ### 외부 스킬 의존성
 
