@@ -1,0 +1,6 @@
+interface:
+  display_name: "Polish Korean"
+  short_description: "한국어 글을 정해진 문체 기준으로 쓰거나 다듬습니다."
+  default_prompt: "$polish-korean으로 방금 쓴 글을 다듬어 줘."
+policy:
+  allow_implicit_invocation: true
