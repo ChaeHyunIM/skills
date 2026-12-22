@@ -24,8 +24,8 @@ Claude Code · Codex 등 코딩 에이전트에서 사용하는 스킬입니다.
 
 ### 프로젝트 설정
 
-코드 품질 기준은 이 저장소에 포함하지 않습니다. 프로젝트마다 한 번 만들어 그 저장소에서 관리합니다.
-작업 흐름 스킬은 이렇게 만든 `.agents/skills/code-quality/`를 참조합니다. 없으면 프로젝트 지침과 주변 코드의 관례를 따릅니다.
+프로젝트에 맞는 코드 품질 기준을 만들고 갱신하는 스킬입니다. 기준은 각 저장소의 `.agents/skills/code-quality/`에 저장합니다.
+작업 흐름 스킬은 이 기준에 맞춰 코드를 작성하고 검증합니다. 기준이 없으면 프로젝트 지침과 주변 코드의 관례를 따릅니다.
 
 | 스킬 | 하는 일 |
 |---|---|
@@ -81,7 +81,9 @@ npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement impl
 
 ### 저장소별 첫 설정
 
-`implement` · `implement-ticket` · `land`는 대상 저장소의 `.agents/agent-loop/config`를 읽어 worktree를 준비합니다. 이 파일이 없으면 worktree를 만들지 않습니다.
+`implement` · `implement-ticket` · `land`는 대상 저장소의 `.agents/agent-loop/config`를 읽어 worktree를 준비합니다. 이 파일이 없으면 에이전트가 초안을 만들어 보여 주고, 승인받은 뒤 worktree를 준비합니다.
+
+직접 만들려면 아래 순서로 설정합니다.
 
 1. [config.example](skills/agent-loop/templates/config.example)을 대상 저장소의 `.agents/agent-loop/config`로 복사합니다.
 2. `INSTALL_CMD`에 의존성 설치 명령을 기재합니다. 설치가 필요 없으면 비웁니다.

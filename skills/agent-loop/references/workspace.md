@@ -5,7 +5,7 @@ worktree 설정은 저장소의 `.agents/agent-loop/config`에 둔다. `prepare-
 | 키 | 뜻 |
 |---|---|
 | `INSTALL_CMD` | 새 worktree에서 한 번 실행하는 의존성 설치 명령. 비우면 건너뛴다. |
-| `COPY_FROM_MAIN` | gitignore된 생성 파일의 glob. 메인 체크아웃에서 복사한다. |
+| `COPY_FROM_MAIN` | gitignore된 생성 파일의 glob. 메인 체크아웃에서 복사한다. 없으면 비운다. |
 
 `prepare-worktree.sh`가 실패하면 stderr 메시지와 아래 대응을 따른다. 어느 경우든 기존 작업을 지우거나 덮어써서 통과시키지 않는다.
 
@@ -14,7 +14,7 @@ worktree 설정은 저장소의 `.agents/agent-loop/config`에 둔다. `prepare-
 | 64 | slug 형식이 틀렸다. | 형식에 맞는 값으로 다시 실행한다. |
 | 3 | base를 넘긴 새 작업인데 같은 slug의 worktree나 브랜치가 이미 있다. | 이어갈 작업이면 base 없이 다시 실행하고, 다른 작업이면 slug를 바꾼다. |
 | 3 | 기존 worktree에 커밋하지 않은 변경이나 원격에 없는 커밋이 있거나, 다른 브랜치가 체크아웃돼 있다. 경로가 상위 저장소로 잡혀도 같다. | 그 상태를 보존하고 어느 작업에서 만든 것인지 사용자에게 확인한다. |
-| 78 | config 파일이 없다. | 저장소의 설치 명령을 확인해 채운 config 초안을 보여 주고, 승인받은 뒤 만들어 다시 실행한다. |
+| 78 | config 파일이 없다. | 저장소의 설치 명령을 확인해 채운 config 초안과 `.gitignore`에 추가할 `.agents/worktrees/`를 보여 주고, 승인받은 뒤 둘 다 반영해 다시 실행한다. 이미 제외돼 있으면 `.gitignore`는 고치지 않는다. |
 
 검사 명령은 저장소 지침(`AGENTS.md` 등), 앱 실행 방법은 프로젝트 검증 스킬을 참고한다.
 
