@@ -106,7 +106,7 @@ npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/maintai
 |---|---|---|
 | `gh` (로그인까지) | `write-pr` PR 저장·기록물 첨부, `agent-loop` 규칙을 따르는 `implement` · `verify` · `land` 의 PR 확인 | `brew install gh` → `gh auth login` |
 | ImageMagick | `write-pr` PR 이미지에 번호·화살표 표시 | `brew install imagemagick` |
-| Node 22.18 이상 | `write-pr` 이미지 표시 스크립트와 call tree 추출(`calldiff`) | nvm 등으로 설치 |
+| Node 22.18 이상 | `write-pr` 이미지 표시 스크립트와 call tree 추출(`calldiff`), `implement` · `verify` · `land`의 검증 기록 확인 | nvm 등으로 설치 |
 
 ## 라이선스
 

@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -154,6 +155,16 @@ class HelpersTest(unittest.TestCase):
         self.without_gh()
         result = self.script(LOOP / "scripts/verified-head.sh", "1", self.repo)
         self.assertEqual(result.returncode, 2)
+
+    def test_missing_node_is_reported_as_the_cause(self):
+        nonode = self.root / "nonode"
+        nonode.mkdir()
+        for tool in ("bash", "git", "cat"):
+            (nonode / tool).symlink_to(shutil.which(tool))
+        self.env["PATH"] = str(nonode)
+        result = self.script(LOOP / "scripts/verified-head.sh", "1", self.repo)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("missing node is required", result.stdout)
 
     def test_link_label_mismatch_is_missing(self):
         body = f"## 완료 조건 검증\n검증 대상: [{self.a}](https://github.com/o/r/commit/{self.v})\n"

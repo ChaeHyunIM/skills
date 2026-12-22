@@ -8,6 +8,7 @@ set -euo pipefail
 PR=${1:?usage: verified-head.sh <PR> [<worktree>]}
 WT=${2:-$(git rev-parse --show-toplevel)}
 missing() { printf 'missing %s\n' "$1"; exit 2; }
+command -v node >/dev/null 2>&1 || missing 'node is required to read the verification record; install Node.js and rerun'
 
 pr_json() {
   if [ -n "${VERIFIED_HEAD_PR_JSON:-}" ]; then cat "$VERIFIED_HEAD_PR_JSON"; return; fi
