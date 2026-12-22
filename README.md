@@ -40,7 +40,7 @@ Claude Code · Codex 등 코딩 에이전트에서 사용하는 스킬입니다.
 |---|---|
 | `taxi` | worktree 없이 현재 브랜치에서 바로 고치고 커밋합니다. 사용자가 직접 호출할 때만 씁니다 |
 | `explain` | 직전 답변에서 이해하지 못한 부분을 빠진 맥락을 채워 다시 설명합니다 |
-| `reorg-commits` | 두 커밋 사이의 커밋을 관심사별로 다시 묶습니다 |
+| `reorg-commits` | 지정한 구간의 커밋을 관심사별로 재구성해 새 브랜치에 만듭니다. 최종 코드는 바뀌지 않습니다 |
 | `polish-korean` | 한국어 글을 문체 기준에 맞춰 쓰거나 다듬고, 내보내기 전에 대조합니다 |
 | `write-worklog` | 개발 세션을 워크로그 파일로 남깁니다 |
 | `sweep-mac` | Mac 디스크에서 지워도 되는 것을 찾아 승인받고 지웁니다 |
@@ -80,7 +80,7 @@ npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement impl
 
 | 외부 스킬 | 참조하는 스킬 | 없을 때 |
 |---|---|---|
-| `show-me` | `write-pr` | 형식별 예시 링크가 깨집니다 |
+| `show-me` | `write-pr` | PR 본문에 넣을 다이어그램의 형식별 예시(파일 트리, mermaid 등)를 참조하지 못합니다. PR 작성은 가능합니다 |
 | `create-verification-skill`, `maintain-verification-skill` | `agent-loop` | 프로젝트 검증 스킬을 직접 작성해야 합니다 |
 
 ```bash
