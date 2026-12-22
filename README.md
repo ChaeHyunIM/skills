@@ -2,6 +2,8 @@
 
 Claude Code · Codex 등 코딩 에이전트에서 사용하는 스킬입니다.
 
+각 스킬의 작업 흐름은 [SKILL MAP](https://chaehyun.im/skill-map)에서 그림으로 볼 수 있습니다.
+
 ## 스킬
 
 ### 작업 흐름
