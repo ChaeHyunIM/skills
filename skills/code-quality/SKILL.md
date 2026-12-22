@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: React·TanStack Query·PostgreSQL·웹 UI 코드를 작성하기 전과 리뷰할 때, 스택에 맞는 기준을 고르기 위해 사용한다. React 코드에서는 다른 React 스킬보다 먼저 읽는다.
+description: React·TanStack·PostgreSQL·웹 UI 코드를 작성하기 전과 리뷰할 때, 스택에 맞는 기준을 고르기 위해 사용한다. React 코드에서는 다른 React 스킬보다 먼저 읽는다.
 ---
 
 # code-quality

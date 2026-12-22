@@ -19,7 +19,7 @@ Claude Code · Codex 등 코딩 에이전트에서 사용하는 스킬입니다.
 | `verify` | 남은 완료 조건을 검증하거나 다시 확인해 PR에 기록합니다. 제품 코드는 고치지 않습니다 |
 | `land` | 지정한 PR에 최신 base를 반영하고 검사한 뒤 병합합니다 |
 | `teardown` | 끝난 작업의 worktree·브랜치·슬롯(로컬 DB·시뮬레이터)·서버를 지웁니다 |
-| `code-quality` | React·TanStack Query·PostgreSQL·웹 UI 코드에 맞는 기준을 고릅니다 |
+| `code-quality` | React·TanStack·PostgreSQL·웹 UI 코드에 맞는 기준을 고릅니다 |
 | `write-pr` | PR 본문을 쓰고 전후 비교·검증 기록물을 붙입니다 |
 | `agent-loop` | 위 스킬들이 함께 읽는 공유 규칙과 스크립트입니다. 직접 호출하지 않습니다 |
 
