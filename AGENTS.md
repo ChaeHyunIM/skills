@@ -8,6 +8,12 @@
 - Claude Code에만 있는 기능(Workflow·Agent·Artifact, `claude -p`, 내장 슬래시 명령, hook·플러그인)에 기대는 스킬은 `claude/skills/<이름>/`에 둔다. `skills` CLI는 이 경로를 찾지 않으므로 README 설치 절에 `npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/<이름> -g -a claude-code --copy`를 더한다.
 - `.claude-plugin` manifest를 두지 않는다. `skills` CLI가 이 manifest를 모든 에이전트에 똑같이 읽는다.
 
+## eval
+
+- 스킬의 eval은 스킬 폴더가 아니라 `evals/<스킬 이름>/`에 둔다. 스킬 폴더에 두면 함께 설치되고, 평가받는 에이전트가 정답을 읽을 수 있다.
+- 실행 결과는 `evals/<스킬 이름>/results/`에 둔다. 커밋하지 않는다.
+- 저장소가 공개되어 있으므로 프로젝트·고객 이름, PR·티켓 번호, 브랜치 이름은 일반적인 표현으로 바꾼다.
+
 ## 스킬끼리의 참조
 
 - 이 저장소의 스킬끼리는 형제 상대 경로(`../agent-loop/CONTRACT.md`)로 읽는다.

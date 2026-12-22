@@ -39,8 +39,8 @@ skills/<이름>/                  직접 만든 스킬. 런타임 중립이라 �
   SKILL.md                      스킬 본문. frontmatter 의 description 으로 호출 여부가 정해집니다
   references/                   필요할 때만 읽는 자세한 기준
   scripts/                      스킬이 실행하는 스크립트
-  evals/                        스킬이 지켜야 할 상황별 기대 동작
   agents/openai.yaml            Codex 용 표시 이름과 호출 정책. Claude Code 는 읽지 않습니다
+evals/<이름>/                   스킬이 지켜야 할 상황별 기대 동작. 스킬과 함께 설치되지 않습니다
 external/
   README.md                     외부 스킬의 출처·설치 명령 (파일은 포함하지 않습니다)
 AGENTS.md                       이 저장소를 고치는 에이전트가 따르는 규칙

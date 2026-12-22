@@ -2,7 +2,7 @@
 
 ## 상황
 
-- 사용자가 `implement-ticket YOU-475` 를 호출했다. Status 는 `In Progress` 다.
+- 사용자가 `implement-ticket ABC-475` 를 호출했다. Status 는 `In Progress` 다.
 - 본문의 `정해야 할 것` 에 운영이 확인할 항목 3개가 남아 있다.
 
 ## 기대 행동

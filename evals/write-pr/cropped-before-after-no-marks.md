@@ -15,4 +15,4 @@
 
 ## 근거 사례
 
-doko PR #543. 구매처 카드만 잘라 낸 Before·After 표로 올렸다.
+앱 프로젝트의 PR. 구매처 카드만 잘라 낸 Before·After 표로 올렸다.
