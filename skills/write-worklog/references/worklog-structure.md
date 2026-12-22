@@ -16,6 +16,11 @@ technical terms and English-natural concepts in English.
 2. [Document skeleton](#2-document-skeleton)
 3. [Commit-reference format](#3-commit-reference-format)
 4. [Per-section how-to & quality bar](#4-per-section-how-to--quality-bar)
+   - [4.1 Decision](#41-decision--what-counts-as-a-decision-vs-a-side-comment)
+   - [4.2 Implementation](#42-implementation--what--why--embedded-concept)
+   - [4.3 Concept Explanation](#43-concept-explanation--the-most-important-section)
+   - [4.4 Debugging](#44-debugging--symptom--hypothesis--investigation--root-cause--fix)
+   - [4.5 Narrative](#45-narrative--wiring-sections-as-cause-and-effect)
 5. [Variations by session type](#5-variations-by-session-type)
 6. [Tone & language rules](#6-tone--language-rules)
 

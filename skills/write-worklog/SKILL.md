@@ -32,7 +32,7 @@ their instructions (`CLAUDE.md`, `AGENTS.md`). Otherwise use the default,
 ### 1. Gather runtime context
 Run from the repo root (current working dir):
 ```bash
-bash <skill-dir>/scripts/worklog_context.sh [<worklog-dir>]
+bash <skill-dir>/scripts/worklog_context.sh ["<worklog-dir>"]
 ```
 Read `DATE`, `TARGET` (file path), `MODE` (create/append), `SESSION_ID`, and the
 recent-commit list (`hash|date|author|subject`) from the output. `SESSION_ID`

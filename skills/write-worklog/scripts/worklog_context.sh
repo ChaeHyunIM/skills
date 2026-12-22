@@ -15,6 +15,9 @@
 set -u
 
 WORKLOG_DIR="${1:-$HOME/Desktop/worklog}"
+case "$WORKLOG_DIR" in
+  "~" | "~/"*) WORKLOG_DIR="$HOME${WORKLOG_DIR#\~}" ;;
+esac
 COMMIT_COUNT="${2:-25}"
 DATE="$(date +%Y-%m-%d)"
 NOW="$(date +%H:%M)"
