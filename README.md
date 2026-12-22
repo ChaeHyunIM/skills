@@ -42,7 +42,7 @@ Claude Code · Codex 등 코딩 에이전트에서 사용하는 스킬입니다.
 | `explain` | 직전 답변에서 이해하지 못한 부분을 빠진 맥락을 채워 다시 설명합니다 |
 | `reorg-commits` | 지정한 구간의 커밋을 관심사별로 재구성해 새 브랜치에 만듭니다. 최종 코드는 바뀌지 않습니다 |
 | `polish-korean` | 한국어 글을 문체 기준에 맞춰 쓰거나 다듬고, 내보내기 전에 대조합니다 |
-| `write-worklog` | 개발 세션을 워크로그 파일로 남깁니다 |
+| `write-worklog` | 개발 세션을 워크로그 파일로 남깁니다. 기본 위치는 `~/Desktop/worklog`이며, 요청이나 사용자 지침에서 바꿀 수 있습니다 |
 | `sweep-mac` | Mac 디스크에서 지워도 되는 것을 찾아 승인받고 지웁니다 |
 
 ## 구조
@@ -73,6 +73,15 @@ npx skills add ChaeHyunIM/skills -g
 ```bash
 npx skills add ChaeHyunIM/skills -g --skill agent-loop to-tickets implement implement-ticket verify land write-pr teardown
 ```
+
+### 저장소별 첫 설정
+
+`implement` · `implement-ticket` · `land`는 대상 저장소의 `.agents/agent-loop/config`를 읽어 worktree를 준비합니다. 이 파일이 없으면 worktree를 만들지 않습니다.
+
+1. [config.example](skills/agent-loop/templates/config.example)을 대상 저장소의 `.agents/agent-loop/config`로 복사합니다.
+2. `INSTALL_CMD`에 의존성 설치 명령을 기재합니다. 설치가 필요 없으면 비웁니다.
+3. `COPY_FROM_MAIN`에 메인 체크아웃에서 복사할 생성 파일을 지정합니다. 없으면 비웁니다.
+4. `.gitignore`에 `.agents/worktrees/`를 추가합니다.
 
 ### 외부 스킬 의존성
 

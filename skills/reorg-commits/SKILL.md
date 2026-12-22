@@ -54,7 +54,7 @@ Group 2: feat(web): <설명>
 ### 4. Present & Confirm
 
 Show the proposed grouping to the user through the host runtime's normal user-interaction mechanism, ask for confirmation, and stop until they answer. Include:
-- Group name (conventional commit style, Korean)
+- Group name (in the commit message convention below)
 - Files in each group with change type
 - Commit order (bottom-up by dependency)
 
@@ -78,7 +78,7 @@ git -C "$WORKTREE_DIR" add <files-in-group>
 # For deleted files:
 git -C "$WORKTREE_DIR" rm <deleted-files-in-group>
 # Commit:
-git -C "$WORKTREE_DIR" commit -m "<conventional commit message in Korean>"
+git -C "$WORKTREE_DIR" commit -m "<commit message>"
 ```
 
 Follow the repository's commit message conventions. If it has none, use Korean Conventional Commits.
@@ -117,7 +117,7 @@ git worktree remove "$WORKTREE_DIR"
 - **Ancestry required**: start must be ancestor of end.
 - **Tree integrity**: final tree MUST match original end commit exactly.
 - **Keep the current checkout unchanged**: use raw `git worktree add` for the isolated rewrite.
-- **Commit messages**: Korean, Conventional Commits format.
+- **Commit messages**: the repository's convention, or Korean Conventional Commits if it has none.
 
 ## Grouping Reference
 

@@ -6,7 +6,7 @@ description: Use when the user asks to write a worklog or record the dev session
 # Write Worklog
 
 Analyze the session in progress and write a Korean engineering work log to
-`~/Desktop/worklog/YYYY-MM-DD.md`. The skeleton, per-section how-to, quality
+`<worklog-dir>/YYYY-MM-DD.md`. The skeleton, per-section how-to, quality
 bar, and commit format all live in **`references/worklog-structure.md` — read
 it before writing.**
 
@@ -23,12 +23,16 @@ parsing step.
 **Paths:** `<skill-dir>` below is the directory that holds this SKILL.md.
 Substitute its real path — the script is not in the working directory.
 
+**Worklog directory:** use the directory the user names in the request or in
+their instructions (`CLAUDE.md`, `AGENTS.md`). Otherwise use the default,
+`~/Desktop/worklog`.
+
 ## Workflow
 
 ### 1. Gather runtime context
 Run from the repo root (current working dir):
 ```bash
-bash <skill-dir>/scripts/worklog_context.sh
+bash <skill-dir>/scripts/worklog_context.sh [<worklog-dir>]
 ```
 Read `DATE`, `TARGET` (file path), `MODE` (create/append), `SESSION_ID`, and the
 recent-commit list (`hash|date|author|subject`) from the output. `SESSION_ID`

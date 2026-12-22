@@ -23,7 +23,7 @@ technical terms and English-natural concepts in English.
 
 ## 1. Output location & file rules
 
-- Path: `~/Desktop/worklog/YYYY-MM-DD.md` — **one file per day**. Date comes from runtime (`worklog_context.sh`'s `DATE`).
+- Path: `<worklog-dir>/YYYY-MM-DD.md` (the directory chosen in SKILL.md, default `~/Desktop/worklog`) — **one file per day**. Date comes from runtime (`worklog_context.sh`'s `DATE`).
 - The date is today's, from `worklog_context.sh`'s `DATE`.
 - Create the directory if it doesn't exist.
 - **MODE=create**: new file. One H1 day title at the top, then the session block below it.
@@ -46,7 +46,7 @@ rename them (as in §5). Renumber the remaining sections from 1 (no gaps).
 > <2~4줄 요약 blockquote: 무엇에서 출발해 무엇을 바꿨고 왜 중요한지.>
 > <적용/배포 시점 같은 주의가 있으면 한 줄 더.>
 
-**작성 시각:** HH:MM · **브랜치:** `main` · **세션 ID:** `51449aee-9b79-4a64-af5b-c509adb63538`
+**작성 시각:** HH:MM · **브랜치:** `main` · **세션 ID:** `<SESSION_ID>`
 
 > 📌 커밋 참조: `abc1234` — feat: ... (2026-06-09 14:32)
 
@@ -127,7 +127,7 @@ If the change spans several files/items, lead with a table so the whole picture 
 ```markdown
 | # | 변경 | 효과 |
 |---|---|---|
-| 1 | `完了` 버튼 제거 → 폴더 탭 = 즉시 저장 | 무피드백 실패 원천 제거 |
+| 1 | `완료` 버튼 제거 → 폴더 탭 = 즉시 저장 | 무피드백 실패 원천 제거 |
 | 2 | 멤버십 훅에 optimistic + 롤백 | 탭 즉시 반영, 실패 시 되돌림 |
 ```
 
@@ -149,7 +149,7 @@ definition — write as if **re-explaining to yourself after forgetting everythi
 
 Recipe (in this order):
 1. **Plain language first** — one sentence for the intuition, then layer in technical precision.
-2. **Ground it in what was built this session** — no abstract definitions. Tie it to real code: "이 앱의 `/i` 라우트가 이 방식", "우리 `onSettled`의 `=== 1` 가드가 이거".
+2. **Ground it in what was built this session** — no abstract definitions. Tie it to real code: "이 앱의 `/share` 라우트가 이 방식", "우리 `onSettled`의 `=== 1` 가드가 이거".
 3. **Why it exists** — the problem this concept solves; what breaks without it.
 4. **Gotcha / misconception** — explicitly call out the trap or confusion actually hit this session. This is the heart of the recall value.
 

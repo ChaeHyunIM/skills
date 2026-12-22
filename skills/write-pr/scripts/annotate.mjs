@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 스크린샷 위에 번호 배지와 화살표를 그려 PNG로 저장한다. 사용법은 인자 없이 실행하면 나온다.
-// Chrome 대신 ImageMagick을 쓰는 이유는 references/background.md에 있다.
+// headless Chrome은 Codex 샌드박스에서 실행되지 않아 ImageMagick으로 그린다.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";

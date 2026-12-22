@@ -11,4 +11,6 @@
 __pycache__/
 *.pyc
 
+# 개인 기록: 실행 결과와 규칙의 근거. 로컬에만 둔다
 evals/*/results/
+notes/
